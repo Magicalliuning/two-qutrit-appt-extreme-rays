@@ -1,0 +1,788 @@
+\documentclass[11pt,reqno]{amsart}
+
+\usepackage[margin=0.88in]{geometry}
+\usepackage{microtype}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{enumitem}
+\usepackage[hidelinks]{hyperref}
+
+\theoremstyle{plain}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+
+\DeclareMathOperator{\Tr}{Tr}
+\DeclareMathOperator{\ran}{ran}
+\DeclareMathOperator{\rank}{rank}
+\DeclareMathOperator{\SR}{SR}
+\DeclareMathOperator{\GB}{GB}
+\DeclareMathOperator{\diag}{diag}
+\DeclareMathOperator{\APPT}{\mathcal{APPT}}
+\DeclareMathOperator{\ASEP}{\mathcal{ASEP}}
+\DeclareMathOperator{\SEP}{\mathcal{SEP}}
+\DeclareMathOperator{\id}{id}
+
+\title[Breaking the Gurvits--Barnum Ball on All Five Open Two-Qutrit Rays]{Breaking the Gurvits--Barnum Ball on All Five Open\\Two-Qutrit Two-Level Extreme Families}
+
+\author{Liuning Peng}
+\thanks{ORCID: \href{https://orcid.org/0009-0004-2819-1782}{0009-0004-2819-1782}.}
+\date{December 25, 2026}
+
+\begin{document}
+
+\begin{abstract}
+We study the two-qutrit case of the absolute separability problem---whether every state on $\mathbb{C}^3 \otimes \mathbb{C}^3$ whose global unitary orbit consists solely of states with positive partial transpose (APPT) is necessarily absolutely separable (AS)---focusing on the eight two-level extreme-point rays $\zeta_1, \dots, \zeta_8$ classified by Song and Chen (2025). Three rays ($\zeta_1, \zeta_3, \zeta_8$) are closed by the Vidal--Tarrach robustness bound and the Gurvits--Barnum (GB) separable ball; the remaining five ($\zeta_2, \zeta_4, \zeta_5, \zeta_6, \zeta_7$) remain open. In this work, we break the GB separable ball on \emph{all five} open two-level extreme rays using strictly zero-floating-point proofs.
+
+First, for $\zeta_4$ (operators $I_9 + t P_4$ with $\rank P_4 = 4$), which previously resisted single-product subtraction, we combine exact complex Haar 2-design and 3-design identities (derived explicitly via Schur--Weyl duality over $S_3$), a Karush--Kuhn--Tucker cubic-moment lower bound $\Tr((P_4^\Gamma)^3) \ge 1.875288708243$ from the APPT eigenvalue floor $\lambda_{\min}(P_4^\Gamma) \ge \tfrac{1-\sqrt{17}}{4}$, an elementary AM--GM cubic-skew lemma, a weighted Jensen tail bound, and a 419-box exact-rational cover to prove $p_{\max}(P_4) := \max_{\|a\|=\|b\|=1} \langle ab | P_4 | ab \rangle > \tfrac{317}{500} = 0.634$ for every rank-4 orthogonal projection $P_4$ (Theorem~\ref{thm:zeta4-v3}). Subtracting a single product projector pushes $\zeta_4$ strictly past $t_{\mathrm{GB}} = \tfrac{1+\sqrt{10}}{4} \approx 1.040569415$ to $t_4 = \tfrac{260161}{250000} = 1.040644$ ($+0.000074585$, closing $0.0311\%$ of the GB-to-APPT gap). This complements our elementary overlap bound $\tfrac{38+2\sqrt{21}}{85}$ and single-product obstruction threshold $p_{\mathrm{need}} = \tfrac{8+\sqrt{10}}{18}$ (Proposition~\ref{prop:zeta4}).
+
+Second, for $\zeta_2$ ($I_9 + t P_2$ with $\rank P_2 = 2$), building on our 64-phase separable operators $K(\psi; w)$ (Lemma~\ref{lem:k-op}), bilinear lower bounds (Lemma~\ref{lem:miracles}), Schur-type PSD criterion (Proposition~\ref{prop:miracle3}), and baseline 2D certificate $t = \tfrac{5}{4}$ (Theorem~\ref{thm:zeta2-125}, 20{,}651 boxes), we construct a dynamic 6D proof-tree certificate combining $A \leftrightarrow B$ symmetry, an all-three orthogonality bonus, zero-$p_2$-dependency parameterization, and convexity-preserving signed vertex relaxation. A pure \texttt{\_\_int128} verifier---whose own text section is audited by disassembly to contain zero floating-point arithmetic instructions and zero scalar floating-point registers (\texttt{TRUE\_FP\_INSNS=0}, \texttt{MATH\_FP\_REGS=0} across 5{,}849 instructions; 128 bulk \texttt{q}/\texttt{v0} zero/copy instructions move \texttt{\_\_int128} structs)---checks all 4{,}206{,}381 certified and 454{,}189 empty leaves (plus four tamper negative tests and an independent pure-Python cross-check) to prove $I_9 + t P_2 \in \SEP$ for all $0 \le t \le \tfrac{629}{500} = 1.258$ (Theorem~\ref{thm:zeta2-1258}). This advances beyond Yu (2026), $t_{\mathrm{Yu}} = \tfrac{1+\sqrt{57}}{8} \approx 1.068729$, by $+0.189271$, closing $54.78\%$ of Yu's gap (and $57.28\%$ of the GB-to-APPT gap). On the specific antisymmetric projection $P_2^{\mathrm{asym}}$, we further give an exact $\mathbb{Q}(\sqrt{2})$ three-atom separable decomposition hitting the APPT endpoint $t = \sqrt{2}$ (Proposition~\ref{prop:asym-sqrt2}).
+
+Third, for any nonzero $A \succeq 0$ on $\mathbb{C}^3 \otimes \mathbb{C}^3$ and $k \in \{5, 6, 7\}$, the projective dimension theorem on the Segre variety $\Sigma_{2,2} \subset \mathbb{P}^8$ supplies $m = k - 4$ mutually orthogonal unit product vectors in any $k$-dimensional leading eigenspace (Lemma~\ref{lem:bezout}), yielding a general spectral test (Theorem~\ref{thm:bezout-gb}) and exact radical thresholds (Corollary~\ref{cor:z567}): $t_5^{\mathrm{Bez}} = \tfrac{1+\sqrt{7}}{3} \approx 1.215250$ ($7.25\%$ of the GB-to-APPT gap), $t_6^{\mathrm{Bez}} = \tfrac{2+3\sqrt{2}}{4} \approx 1.560660$ ($12.13\%$), and $t_7^{\mathrm{Bez}} = 1 + \tfrac{\sqrt{10}}{2} \approx 2.581139$ ($2.99\%$). We also record the honest negative result that $p_{\max}(P_4) > 0.634$ alone does not lift the residual 4D subspaces of $\zeta_5, \zeta_6, \zeta_7$ above $t_k^{\mathrm{Bez}}$.
+
+The full Hildebrand (2007) two-qutrit conjecture ($\APPT_{3,3} = \ASEP_{3,3}$) and the remaining open intervals on all five rays $\zeta_2, \zeta_4, \zeta_5, \zeta_6, \zeta_7$ remain \emph{open}.
+\end{abstract}
+
+\maketitle
+
+\section{Introduction and Complete Two-Level Landscape}
+
+Let $\mathcal{H} = \mathbb{C}^3 \otimes \mathbb{C}^3$ with partial transpose $\Gamma = \id \otimes T$ computed in a fixed local orthonormal product basis $\{|i\rangle \otimes |j\rangle\}_{i,j=0}^2$. We write $|ij\rangle$ for $|i\rangle \otimes |j\rangle$, $|ab\rangle$ for $|a\rangle \otimes |b\rangle$, and $X \succeq Y$ when $X - Y$ is Hermitian positive semidefinite. A positive semidefinite operator $\rho \succeq 0$ lies in the unnormalized separable cone $\SEP$ if it is a finite nonnegative linear combination of rank-1 PSD product operators $|a\rangle\langle a| \otimes |b\rangle\langle b|$. A spectrum $\lambda = (\lambda_1, \dots, \lambda_9)$ with $\lambda_1 \ge \dots \ge \lambda_9 \ge 0$ and $\sum_{i=1}^9 \lambda_i = 1$ (with $D_\lambda = \diag(\lambda)$) is called \emph{absolutely PPT} ($\lambda \in \APPT_{3,3}$) if $(U D_\lambda U^*)^\Gamma \succeq 0$ for all $U \in U(9)$, and \emph{absolutely separable} ($\lambda \in \ASEP_{3,3}$) if $U D_\lambda U^* \in \SEP$ for all $U \in U(9)$. Since $\Gamma$ preserves the cone of rank-1 PSD product operators, $\ASEP_{3,3} \subseteq \APPT_{3,3}$, and neither set depends on the choice of local product basis.
+
+While equality between absolute PPT and absolute separability holds for all qubit--qudit systems ($2 \otimes n$) by Johnston~\cite{Johnston2013}, whether $\ASEP_{3,3} = \APPT_{3,3}$ remains open~\cite{AJR2015,JohnstonLovitz2026,Yu2026}. By Hildebrand's characterization~\cite{Hildebrand2007}, $\lambda \in \APPT_{3,3}$ if and only if the two $3 \times 3$ real symmetric matrices
+\begin{equation}\label{eq:L1L2}
+L_1(\lambda) = \begin{pmatrix}
+2\lambda_9 & \lambda_8 - \lambda_1 & \lambda_6 - \lambda_2 \\
+\lambda_8 - \lambda_1 & 2\lambda_7 & \lambda_5 - \lambda_3 \\
+\lambda_6 - \lambda_2 & \lambda_5 - \lambda_3 & 2\lambda_4
+\end{pmatrix},
+\qquad
+L_2(\lambda) = \begin{pmatrix}
+2\lambda_9 & \lambda_8 - \lambda_1 & \lambda_7 - \lambda_2 \\
+\lambda_8 - \lambda_1 & 2\lambda_6 & \lambda_5 - \lambda_3 \\
+\lambda_7 - \lambda_2 & \lambda_5 - \lambda_3 & 2\lambda_4
+\end{pmatrix}
+\end{equation}
+are both positive semidefinite. By homogeneity, the same linear matrix inequalities apply to unnormalized spectra $\lambda_1 \ge \dots \ge \lambda_9 \ge 0$.
+
+Song and Chen~\cite{SongChen2025} established necessary and sufficient linear equations for extreme points of $\APPT_{3,3}$ and classified its eight two-level extreme points $\zeta_1, \dots, \zeta_8$; Wang, Chen, and Song~\cite{WangChenSong2026} subsequently classified the full-rank three-level extreme families connecting them. For each $k \in \{1, \dots, 7\}$ and $t \ge 0$, consider the unnormalized two-level operator family
+\begin{equation}\label{eq:two-level}
+I_9 + t P_k \;=\; (1 + t)\bigl(I_9 - \xi Q_{9-k}\bigr),
+\qquad \xi = \frac{t}{1 + t}, \quad Q_{9-k} = I_9 - P_k,
+\end{equation}
+where $P_k$ ranges over all rank-$k$ orthogonal projections on $\mathbb{C}^3 \otimes \mathbb{C}^3$. Its normalized spectrum is $\bigl((1+t)^k, 1^{[9-k]}\bigr)/(9 + kt)$, where $a^{[r]}$ denotes $r$ repeated entries equal to $a$. We recall two baseline full-orbit criteria:
+\begin{itemize}[leftmargin=2em]
+\item \textbf{Gurvits--Barnum (GB) separable ball~\cite{GurvitsBarnum2002}:} Any nonzero $M \succeq 0$ on $\mathbb{C}^3 \otimes \mathbb{C}^3$ satisfies $M \in \SEP$ whenever
+\begin{equation}\label{eq:gb-def}
+\GB(M) := (\Tr M)^2 - 8 \Tr(M^2) \ge 0.
+\end{equation}
+For $I_9 + t P_k$ ($1 \le k \le 7$), direct expansion gives $\GB(I_9 + t P_k) = (9 + kt)^2 - 8(9 + 2kt + kt^2) = 9 + 2kt - k(8-k)t^2$, so the GB threshold $t_{\mathrm{GB}}$ is the positive root of $k(8-k)t^2 - 2kt - 9 = 0$. (For $k = 8$, $\GB(I_9 + t P_8) = 9 + 16t > 0$ for all $t \ge 0$, so $t_{\mathrm{GB}} = \infty$; the rank-8 limit $\zeta_8 = \tfrac{1}{8}(I_9 - Q_1)$ satisfies $\GB = 0$.)
+\item \textbf{Tran's inner polytope~\cite{Tran2026}:} Every spectrum in $\APPT_{3,3}$ satisfying $2\lambda_9 + \lambda_8 + \lambda_7 \ge \lambda_1 + \lambda_2$ lies in $\ASEP_{3,3}$. On the two-level ray $I_9 + t P_k$, this holds for $t \le t_{\mathrm{Tran}} = 2$ when $k \in \{1, 7\}$, $t \le 1$ when $k \in \{2, 3, 4, 5, 6\}$, and all $t \ge 0$ when $k = 8$.
+\end{itemize}
+
+\begin{table}[htbp]
+\centering
+\caption{Complete landscape of the eight two-level extreme points $\zeta_1, \dots, \zeta_8$ of $\APPT_{3,3}$. All five open rays ($\zeta_2, \zeta_4, \zeta_5, \zeta_6, \zeta_7$) now strictly exceed $t_{\mathrm{GB}}$ via zero-floating-point proofs in this work; entries for $\zeta_1, \zeta_3, \zeta_8$ are prior bounds. Numerical endpoints of open intervals are rounded \emph{outward} so each displayed interval strictly contains the exact remaining gap.}
+\label{tab:all8}
+\footnotesize
+\setlength{\tabcolsep}{3.0pt}
+\begin{tabular}{@{}c c l c c c l l@{}}
+\toprule
+Pt & $k$ & $t_{\mathrm{APPT}}$ ($\xi = \frac{t}{1+t}$) & Purity & $t_{\mathrm{Tran}}$ & $t_{\mathrm{GB}}$ & Best certified $t$ & Status (remaining $t$) \\
+\midrule
+$\zeta_1$ & 1 & $2$ ($\frac{2}{3}$) & $\frac{17}{121}$ & $2$ & $\frac{9}{7}$ & $2$ \cite{VidalTarrach1999} & Closed (AS) \\
+$\zeta_2$ & 2 & $\sqrt{2}$ ($2-\sqrt{2}$) & $0.133347$ & $1$ & $\frac{1+2\sqrt{7}}{6}$ & $\mathbf{\frac{629}{500}}$ (Thm.~\ref{thm:zeta2-1258}) & Past GB; open $(1.258, \sqrt{2}]$ \\
+$\zeta_3$ & 3 & $1$ ($\frac{1}{2}$) & $\frac{1}{8}$ & $1$ & $1$ & $1$ \cite{GurvitsBarnum2002} & Closed (AS) \\
+$\zeta_4$ & 4 & $\frac{1+\sqrt{17}}{4}$ ($0.561553$) & $0.129387$ & $1$ & $\frac{1+\sqrt{10}}{4}$ & $\mathbf{\frac{260161}{250000}}$ (Thm.~\ref{thm:zeta4-v3}) & Past GB; open $(1.040644, 1.280777]$ \\
+$\zeta_5$ & 5 & $t_5^{\mathrm{APPT}}$ ($0.630898$) & $0.132199$ & $1$ & $\frac{5+4\sqrt{10}}{15}$ & $\mathbf{\frac{1+\sqrt{7}}{3}}$ (Cor.~\ref{cor:z567}) & Past GB; open $(1.215250, 1.709276]$ \\
+$\zeta_6$ & 6 & $2$ ($\frac{2}{3}$) & $\frac{19}{147}$ & $1$ & $\frac{3}{2}$ & $\mathbf{\frac{2+3\sqrt{2}}{4}}$ (Cor.~\ref{cor:z567}) & Past GB; open $(1.560660, 2]$ \\
+$\zeta_7$ & 7 & $2+2\sqrt{2}$ ($2\sqrt{2}-2$) & $0.130909$ & $2$ & $1+\frac{4\sqrt{7}}{7}$ & $\mathbf{1+\frac{\sqrt{10}}{2}}$ (Cor.~\ref{cor:z567}) & Past GB; open $(2.581138, 4.828428]$ \\
+$\zeta_8$ & 8 & $\infty$ ($\xi=1$, rank 8) & $\frac{1}{8}$ & $\infty$ & $\infty$ & $\infty$ \cite{GurvitsBarnum2002} & Closed (AS) \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Table~\ref{tab:all8} summarizes the exact endpoints and bounds verified in \texttt{code/verify\_z4\_and\_all8.py}, \texttt{code/audit\_supplements.py}, and \texttt{code/audit\_v2\_supplements.py} via exact rational arithmetic. For $1 \le k \le 7$, the exact determinants $\det L_1(t)$ and $\det L_2(t)$ on $\lambda = ((1+t)^k, 1^{[9-k]})$ are:
+\begin{align*}
+k = 1:\quad & \det L_1 = \det L_2 = -2t^2 + 8 && (t = 2), \\
+k = 2:\quad & \det L_1 = \det L_2 = -4t^2 + 8 && (t = \sqrt{2} \approx 1.414214), \\
+k = 3:\quad & \det L_1 = \det L_2 = -2t^3 - 6t^2 + 8 && (t = 1), \\
+k = 4:\quad & \det L_1 = \det L_2 = -4t^3 - 6t^2 + 8t + 8 && (t = \tfrac{1+\sqrt{17}}{4} \approx 1.280776), \\
+k = 5:\quad & \det L_1 = \det L_2 = -2t^3 - 4t^2 + 8t + 8 && (t_5^{\mathrm{APPT}} \approx 1.709275), \\
+k = 6:\quad & \det L_1 = -2t^3 - 2t^2 + 8t + 8, && \bigl(\det L_1(2)=0\bigr), \\
+            & \det L_2 = -4t^3 + 4t^2 + 16t + 8 && \bigl(\det L_2(2)=24\bigr), \\
+k = 7:\quad & \det L_1 = \det L_2 = -2t^3 + 6t^2 + 16t + 8 && (t = 2 + 2\sqrt{2} \approx 4.828427).
+\end{align*}
+Here $t_5^{\mathrm{APPT}}$ is the unique positive root of $t^3 + 2t^2 - 4t - 4 = 0$. For every $1 \le k \le 7$, exact polynomial interpolation and Descartes' rule of signs (verified in \texttt{code/audit\_supplements.py}) establish that all $1\times 1$, $2\times 2$, and $3\times 3$ leading principal minors of $L_1(t)$ and $L_2(t)$ are strictly positive on $[0, t_{\mathrm{APPT}})$ and nonnegative at $t = t_{\mathrm{APPT}}$; by Sylvester's criterion and continuity, $L_1(t), L_2(t) \succ 0$ on $[0, t_{\mathrm{APPT}})$ and $L_1(t_{\mathrm{APPT}}), L_2(t_{\mathrm{APPT}}) \succeq 0$, with $t_{\mathrm{APPT}}$ the unique positive boundary point (for $k = 6$, the $2\times 2$ leading minor of $L_1$ is $4 - t^2$ and $\det L_2(2) = 24$). Prior to this line of work, the best known full-orbit bounds on $\zeta_4, \zeta_5, \zeta_6, \zeta_7$ were the GB-ball thresholds $t_{\mathrm{GB}}$ (since $t_{\mathrm{Tran}} \le t_{\mathrm{GB}}$ in all four cases), and the best published bound on $\zeta_2$ was Yu's two-product test $t_{\mathrm{Yu}} = \tfrac{1+\sqrt{57}}{8} \approx 1.068729$~\cite{Yu2026}.
+
+\medskip
+\noindent\textbf{Proof architecture.} The logical dependencies of all main results are:
+\begin{align*}
+\text{Lemmas~\ref{lem:sr2}, \ref{lem:k-op}} + D_1 \in \SEP + \text{GB} &\;\Longrightarrow\; \text{Thm.~\ref{thm:thm1} (}t_1^* = \tfrac{1+\sqrt{145}}{12}\text{)}, \\
+\text{Lemmas~\ref{lem:sr2}, \ref{lem:k-op}, \ref{lem:miracles}(1)} + \text{2D cover} &\;\Longrightarrow\; \text{Thm.~\ref{thm:zeta2-125} (}\zeta_2:\; t = \tfrac{5}{4}\text{)}, \\
+\text{Lemmas~\ref{lem:sr2}, \ref{lem:k-op}, \ref{lem:miracles}} + \text{Prop.~\ref{prop:miracle3}} + \text{6D tree} &\;\Longrightarrow\; \text{Thm.~\ref{thm:zeta2-1258} (}\zeta_2:\; t = \tfrac{629}{500}\text{)}, \\
+\text{Lemma~\ref{lem:k-op} (}\Gamma\text{)} &\;\Longrightarrow\; \text{Prop.~\ref{prop:asym-sqrt2} (}P_2^{\mathrm{asym}}:\; t = \sqrt{2}\text{)}, \\
+\text{Lemma~\ref{lem:bezout} (Segre }\Sigma_{2,2}\text{)} + \text{GB} &\;\Longrightarrow\; \text{Thm.~\ref{thm:bezout-gb}} \;\Longrightarrow\; \text{Cor.~\ref{cor:z567} (}\zeta_5, \zeta_6, \zeta_7\text{)}, \\
+\text{2nd var.} + \text{GB concavity} &\;\Longrightarrow\; \text{Prop.~\ref{prop:zeta4} (}\zeta_4\text{ threshold }p_{\mathrm{need}}\text{)}, \\
+\text{2/3-design} + \text{KKT} + \text{AM--GM} + \text{419 boxes} &\;\Longrightarrow\; \text{Thm.~\ref{thm:zeta4-v3} (}\zeta_4:\; t = \tfrac{260161}{250000} > t_{\mathrm{GB}}\text{)}.
+\end{align*}
+Every theorem-level claim relies exclusively on analytic proofs and zero-floating-point verification code in \texttt{code/} (pure Python \texttt{Fraction}/\allowbreak\texttt{int}/\allowbreak\texttt{isqrt} and a pure \texttt{\_\_int128} C verifier audited at the machine-code level). The floating-point programs \texttt{code/\allowbreak verify\_z4\_3design\_9x9.c}, \texttt{code/\allowbreak verify\_z2\_thm2b\_9x9.c}, and \texttt{code/\allowbreak verify\_all\_theorems\_9x9.c}, as well as the heuristic \texttt{code/\allowbreak build\_z2\_dyn.c}, are auxiliary tools only and carry no proof burden.
+
+\medskip
+\noindent\textbf{Structure of the paper.} Section~\ref{sec:prelim} establishes Lemmas~\ref{lem:sr2}--\ref{lem:miracles} and Proposition~\ref{prop:miracle3}. Section~\ref{sec:zeta2} treats $\zeta_2$: Theorem~\ref{thm:thm1}, baseline Theorem~\ref{thm:zeta2-125} ($t = \tfrac{5}{4}$), upgraded Theorem~\ref{thm:zeta2-1258} ($t = \tfrac{629}{500}$), and Proposition~\ref{prop:asym-sqrt2} ($P_2^{\mathrm{asym}}$ at $t = \sqrt{2}$). Section~\ref{sec:z567} proves Theorem~\ref{thm:bezout-gb} and Corollary~\ref{cor:z567} for $\zeta_5, \zeta_6, \zeta_7$. Section~\ref{sec:zeta4} treats $\zeta_4$: Proposition~\ref{prop:zeta4}, Theorem~\ref{thm:zeta4-v3} (breaking $t_{\mathrm{GB}}$), and the residual 4D negative result. Section~\ref{sec:limits} summarizes open gaps, auxiliary checks, concordance, reproducibility, and disclosures.
+
+\section{Preliminary Lemmas}\label{sec:prelim}
+
+\begin{lemma}[Schmidt-rank-$\le 2$ vector in every 2D subspace]\label{lem:sr2}
+Every rank-2 orthogonal projection $P_2$ on $\mathbb{C}^3 \otimes \mathbb{C}^3$ admits a unit vector $|\phi_1\rangle \in \ran(P_2)$ with Schmidt rank $\SR(|\phi_1\rangle) \le 2$.
+\end{lemma}
+
+\begin{proof}
+Identify $\mathbb{C}^3 \otimes \mathbb{C}^3$ with $M_3(\mathbb{C})$ via $\sum_{i,j=0}^2 M_{ij} |ij\rangle \leftrightarrow M$, so that the Schmidt rank of a nonzero vector equals the matrix rank of its corresponding matrix. Let $\{p_1, p_2\}$ be an orthonormal basis of $\ran(P_2)$, corresponding to $M_1, M_2 \in M_3(\mathbb{C})$. Consider $f(z, w) = \det(z M_1 + w M_2)$. If $\det M_1 = 0$, take $(z_0, w_0) = (1, 0)$; otherwise $z \mapsto f(z, 1)$ is a degree-3 complex polynomial with nonzero leading coefficient $\det M_1$, so it has a root $z_0 \in \mathbb{C}$, and we take $(z_0, w_0) = (z_0, 1)$. Normalizing $z_0 p_1 + w_0 p_2 \neq 0$ gives a unit vector $|\phi_1\rangle \in \ran(P_2)$ with $\det(z_0 M_1 + w_0 M_2) = 0$, hence $\SR(|\phi_1\rangle) \le 2$.
+\end{proof}
+
+\begin{lemma}[64-phase separable operators $K(\psi; w)$ and $K^\Gamma(\psi; w)$]\label{lem:k-op}
+Let $|\psi\rangle = \sum_{j=0}^2 s_j |\alpha_j \beta_j\rangle$ be a unit vector in $\mathbb{C}^3 \otimes \mathbb{C}^3$ with $s_j \ge 0$, $\sum_{j=0}^2 s_j^2 = 1$, and orthonormal bases $\{|\alpha_j\rangle\}_{j=0}^2$, $\{|\beta_j\rangle\}_{j=0}^2$ of $\mathbb{C}^3$. For any positive weight triple $w = (w_0, w_1, w_2) \in \mathbb{R}_{>0}^3$, define
+\begin{equation}\label{eq:K-asym}
+K(\psi; w) := |\psi\rangle\langle\psi| + \sum_{\substack{0 \le j, k \le 2 \\ j \ne k}} s_j s_k \frac{w_j}{w_k}\, |\alpha_j \beta_k\rangle\langle \alpha_j \beta_k|.
+\end{equation}
+Then both $K(\psi; w)$ and $K^\Gamma(\psi; w) := (K(\psi; w))^\Gamma$ lie in $\SEP$. In particular, for $w = (1, 1, 1)$, $K(\psi) := K(\psi; (1, 1, 1)) = |\psi\rangle\langle\psi| + R(\psi) \in \SEP$, where $R(\psi) := \sum_{j \ne k} s_j s_k |\alpha_j \beta_k\rangle\langle \alpha_j \beta_k|$.
+\end{lemma}
+
+\begin{proof}
+Let $\Theta := \{1, i, -1, -i\}^3$ ($|\Theta| = 64$). For each $\theta = (\theta_0, \theta_1, \theta_2) \in \Theta$, define
+\[
+|x_\theta\rangle := \sum_{j=0}^2 \theta_j \sqrt{s_j w_j}\, |\alpha_j\rangle,
+\qquad
+|y_\theta\rangle := \sum_{k=0}^2 \overline{\theta_k} \sqrt{s_k / w_k}\, |\beta_k\rangle.
+\]
+(Since $s_j \ge 0$ and $w_j > 0$, all square roots are nonnegative reals; any index with $s_j = 0$ contributes $0$.) Set $\widetilde{K} := \frac{1}{64}\sum_{\theta \in \Theta} |x_\theta\rangle\langle x_\theta| \otimes |y_\theta\rangle\langle y_\theta| \in \SEP$. Since $\overline{\theta_k} = \theta_k^{-1}$ for $|\theta_k| = 1$,
+\[
+\langle \alpha_j \beta_k | \widetilde{K} | \alpha_l \beta_m \rangle
+= \sqrt{s_j s_k s_l s_m}\,\sqrt{\frac{w_j w_l}{w_k w_m}} \cdot \frac{1}{64}\sum_{\theta \in \Theta} \theta_j \theta_k^{-1} \theta_l^{-1} \theta_m.
+\]
+Because $\theta_0, \theta_1, \theta_2$ vary independently over the fourth roots of unity, $\frac{1}{4}\sum_{\zeta \in \{1,i,-1,-i\}} \zeta^d = \mathbf{1}_{d \equiv 0 \pmod 4}$. Each exponent in $\theta_j \theta_k^{-1} \theta_l^{-1} \theta_m$ lies in $\{-2, -1, 0, 1, 2\}$, so congruence modulo $4$ is equivalent to equality to $0$ for every index. This holds precisely when the multisets $\{j, m\}$ and $\{k, l\}$ coincide:
+\begin{enumerate}[label=(\roman*),leftmargin=2.2em]
+\item $j = k$ and $l = m$: the weight factor cancels to $1$, contributing $s_j s_l = \langle \alpha_j \beta_j | \psi\rangle\langle\psi | \alpha_l \beta_l \rangle$;
+\item $j = l$, $k = m$, and $j \ne k$: the weight factor becomes $w_j / w_k$, contributing $s_j s_k (w_j / w_k)$.
+\end{enumerate}
+(When $j = m \ne k = l$, the exponents are $\pm 2 \not\equiv 0 \pmod 4$, so the average vanishes.) Hence $\widetilde{K} = K(\psi; w) \in \SEP$. Because $\Gamma = \id \otimes T$ maps $|x_\theta\rangle\langle x_\theta| \otimes |y_\theta\rangle\langle y_\theta|$ to the rank-1 PSD product operator $|x_\theta\rangle\langle x_\theta| \otimes |\overline{y_\theta}\rangle\langle\overline{y_\theta}|$ (conjugation taken in the fixed local basis defining $T$), we also have $K^\Gamma(\psi; w) \in \SEP$.
+\end{proof}
+
+\begin{lemma}[Orthonormal product vectors in subspaces of dimension $k \ge 5$]\label{lem:bezout}
+Let $V \subseteq \mathbb{C}^3 \otimes \mathbb{C}^3$ be a complex subspace of dimension $k \in \{5, 6, 7\}$. Then $V$ contains $m := k - 4 \in \{1, 2, 3\}$ mutually orthogonal unit product vectors $|p_1\rangle, \dots, |p_m\rangle \in V$.
+\end{lemma}
+
+\begin{proof}
+The Segre embedding $\mathbb{P}^2 \times \mathbb{P}^2 \hookrightarrow \mathbb{P}(\mathbb{C}^3 \otimes \mathbb{C}^3) \cong \mathbb{P}^8$ identifies projectivized nonzero product vectors with an irreducible closed projective variety $\Sigma_{2,2} \subset \mathbb{P}^8$ of complex dimension $2 + 2 = 4$. For any subspace $W \subseteq \mathbb{C}^3 \otimes \mathbb{C}^3$ with $\dim_{\mathbb{C}} W \ge 5$, $\mathbb{P}(W) \subset \mathbb{P}^8$ is an irreducible closed projective variety of complex dimension $\dim_{\mathbb{C}} W - 1 \ge 4$. Since $\dim \Sigma_{2,2} + \dim \mathbb{P}(W) - 8 \ge 0$ and $\mathbb{C}$ is algebraically closed, the projective dimension theorem~\cite[Ch.~I, Thm.~7.2]{Hartshorne1977} ensures $\Sigma_{2,2} \cap \mathbb{P}(W) \neq \emptyset$. Inducting for $j = 1, \dots, k - 4$ on $W_j := V \cap \{|p_1\rangle, \dots, |p_{j-1}\rangle\}^\perp$ (where $\dim_{\mathbb{C}} W_j = k - j + 1 \ge 5$) produces $m = k - 4$ mutually orthogonal unit product vectors in $V$.
+\end{proof}
+
+\begin{remark}
+Lemma~\ref{lem:bezout} fails at $k = 4$, since $\dim \mathbb{P}(V) = 3 < 4$: the 4-dimensional orthogonal complement of a 5-vector unextendible product basis in $\mathbb{C}^3 \otimes \mathbb{C}^3$ contains no nonzero product vectors~\cite{Bennett1999}.
+\end{remark}
+
+\begin{lemma}[Elementary bilinear lower bounds: Miracles~\#1 and~\#2]\label{lem:miracles}
+Let $\{|u_j\rangle\}_{j=0}^2$, $\{|v_j\rangle\}_{j=0}^2$, $\{|a_j\rangle\}_{j=0}^2$, and $\{|b_j\rangle\}_{j=0}^2$ be orthonormal bases of $\mathbb{C}^3$. Define the rank-4 projections
+\[
+P_4^{(1)} := (I_3 - |u_2\rangle\langle u_2|) \otimes (I_3 - |v_2\rangle\langle v_2|),
+\qquad
+P_4^{(2)} := (I_3 - |a_2\rangle\langle a_2|) \otimes (I_3 - |b_2\rangle\langle b_2|),
+\]
+and the probability vectors $\alpha, \beta \in \Delta_2 := \{x \in \mathbb{R}_{\ge 0}^3 : x_0 + x_1 + x_2 = 1\}$ by $\alpha_k := |\langle a_k | u_2 \rangle|^2$ and $\beta_l := |\langle b_l | v_2 \rangle|^2$ ($k, l \in \{0, 1, 2\}$).
+\begin{enumerate}[label=(\arabic*),leftmargin=2.2em]
+\item \textbf{(Miracle~\#1.)} For any unit vector $|\phi_1\rangle = s_0 |u_0 v_0\rangle + s_1 |u_1 v_1\rangle$ ($s_0, s_1 \ge 0$, $s_0^2 + s_1^2 = 1$),
+\begin{equation}\label{eq:miracle1}
+\langle \phi_1 | P_4^{(2)} | \phi_1 \rangle \ge \max(0,\; \alpha_2 + \beta_2 - 1).
+\end{equation}
+Consequently, for any operator $S_2 = \sum_{k,l=0}^2 D_{kl} |a_k b_l\rangle\langle a_k b_l|$ with real coefficients $D_{kl}$, letting $m_2 := \min_{0\le k,l\le 2} D_{kl}$, $m_2^{(4)} := \min_{0\le k,l\le 1} D_{kl}$, and $\Delta m := (m_2^{(4)} - m_2)_+$, every $\gamma_1 \in [0, 1]$ satisfies
+\begin{equation}\label{eq:miracle1-op}
+\langle \phi_1 | S_2 | \phi_1 \rangle \ge m_2 + \gamma_1 \Delta m \, (\alpha_2 + \beta_2 - 1).
+\end{equation}
+\item \textbf{(Miracle~\#2.)} For any unit vector $|\phi_2\rangle = \sum_{k=0}^2 p_k |a_k b_k\rangle$ ($p_k \ge 0$, $\sum_{k=0}^2 p_k^2 = 1$),
+\begin{equation}\label{eq:miracle2}
+|\langle u_2 v_2 | \phi_2 \rangle|
+\ge \max_{0 \le k \le 2} \Bigl(p_k \sqrt{\alpha_k \beta_k} - \Bigl(\max_{j \ne k} p_j\Bigr)\sqrt{(1 - \alpha_k)(1 - \beta_k)}\Bigr)_+.
+\end{equation}
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(1) Dropping the PSD term $|a_2 b_2\rangle\langle a_2 b_2|$ from $P_4^{(2)}$ gives $P_4^{(2)} \succeq I_9 - |a_2\rangle\langle a_2|\otimes I_3 - I_3 \otimes |b_2\rangle\langle b_2|$. Since $s_0^2, s_1^2 \in [0, 1]$ and $\{|u_j\rangle\}$ is orthonormal,
+\[
+\langle \phi_1 | (|a_2\rangle\langle a_2| \otimes I_3) | \phi_1 \rangle
+= s_0^2 |\langle u_0 | a_2 \rangle|^2 + s_1^2 |\langle u_1 | a_2 \rangle|^2
+\le 1 - |\langle u_2 | a_2 \rangle|^2 = 1 - \alpha_2,
+\]
+and symmetrically $\langle \phi_1 | (I_3 \otimes |b_2\rangle\langle b_2|) | \phi_1 \rangle \le 1 - \beta_2$. Thus $\langle \phi_1 | P_4^{(2)} | \phi_1 \rangle \ge \alpha_2 + \beta_2 - 1$, and nonnegativity yields~\eqref{eq:miracle1}. Combining with $0$ at weights $\gamma_1, 1 - \gamma_1$ gives $\langle \phi_1 | P_4^{(2)} | \phi_1 \rangle \ge \gamma_1(\alpha_2 + \beta_2 - 1)$. Since $S_2 \succeq m_2 I_9 + \Delta m\, P_4^{(2)}$ and $\Delta m \ge 0$,~\eqref{eq:miracle1-op} follows.
+
+(2) For each $k \in \{0, 1, 2\}$, the reverse triangle inequality and Cauchy--Schwarz give
+\begin{align*}
+|\langle u_2 v_2 | \phi_2 \rangle|
+&\ge p_k \sqrt{\alpha_k \beta_k} - \Bigl(\max_{j \ne k} p_j\Bigr) \sum_{j \ne k} |\langle u_2 | a_j \rangle|\, |\langle v_2 | b_j \rangle| \\
+&\ge p_k \sqrt{\alpha_k \beta_k} - \Bigl(\max_{j \ne k} p_j\Bigr) \sqrt{(1 - \alpha_k)(1 - \beta_k)}.
+\end{align*}
+Taking the positive part and maximizing over $k \in \{0, 1, 2\}$ establishes~\eqref{eq:miracle2}.
+\end{proof}
+
+\begin{proposition}[Schur PSD criterion, Miracle~\#3]\label{prop:miracle3}
+Let $P_4$ be any orthogonal projection on $\mathbb{C}^3 \otimes \mathbb{C}^3$, let $S_2 \succeq 0$ be Hermitian with $m_{\max} := \lambda_{\max}(S_2)$, let $y_1 \ge 0$, and let $0 \le d_{\mathrm{base}} < 1 - y_1$. Put $E := (S_2 - d_{\mathrm{base}} I_9)_+$ (positive spectral part). If either $m_{\max} \le d_{\mathrm{base}}$ or
+\[
+m_{\max} + \frac{y_1}{1 - d_{\mathrm{base}} - y_1}\,\Tr(E P_4) \le 1,
+\]
+then $y_1 P_4 + S_2 \preceq I_9$.
+\end{proposition}
+
+\begin{proof}
+If $m_{\max} \le d_{\mathrm{base}}$, then $y_1 P_4 + S_2 \preceq (y_1 + d_{\mathrm{base}}) I_9 \prec I_9$. Assume $m_{\max} > d_{\mathrm{base}}$, and set $X := (1 - d_{\mathrm{base}}) I_9 - y_1 P_4$. Because $P_4$ is an orthogonal projection and $0 \le d_{\mathrm{base}} < 1 - y_1$, we have $X \succ 0$ with
+\[
+X^{-1} = \frac{1}{1 - d_{\mathrm{base}}}(I_9 - P_4) + \frac{1}{1 - d_{\mathrm{base}} - y_1} P_4
+= \frac{1}{1 - d_{\mathrm{base}}} I_9 + \frac{y_1}{(1 - d_{\mathrm{base}})(1 - d_{\mathrm{base}} - y_1)} P_4.
+\]
+Since $S_2 - d_{\mathrm{base}} I_9 \preceq E$, we have $I_9 - y_1 P_4 - S_2 \succeq X - E$, which is PSD if and only if $\lambda_{\max}(X^{-1/2} E X^{-1/2}) \le 1$. Both $X^{-1/2} E X^{-1/2}$ and $E^{1/2} X^{-1} E^{1/2}$ are nonzero PSD matrices with the same nonzero eigenvalues, so Weyl's inequality and $\lambda_{\max}(B) \le \Tr(B)$ for $B \succeq 0$ give
+\[
+\lambda_{\max}(E^{1/2} X^{-1} E^{1/2})
+\le \frac{\lambda_{\max}(E)}{1 - d_{\mathrm{base}}} + \frac{y_1}{(1 - d_{\mathrm{base}})(1 - d_{\mathrm{base}} - y_1)}\,\Tr(E^{1/2} P_4 E^{1/2}).
+\]
+Since $\lambda_{\max}(E) = m_{\max} - d_{\mathrm{base}}$ and $\Tr(E^{1/2} P_4 E^{1/2}) = \Tr(E P_4)$, the hypothesis bounds the right-hand side by $1$. Hence $E \preceq X$ and $y_1 P_4 + S_2 \preceq I_9$.
+\end{proof}
+
+\section{Full-Orbit Bounds for \texorpdfstring{$\zeta_2$: $I_9 + t P_2$}{zeta\_2: I\_9 + t P\_2}}\label{sec:zeta2}
+
+\subsection{Closed-form single-vector benchmark}\label{sec:thm1}
+
+\begin{theorem}[Single-vector bound, baseline recap]\label{thm:thm1}
+For every rank-2 orthogonal projection $P_2$ on $\mathbb{C}^3 \otimes \mathbb{C}^3$ and every $0 \le t \le t_1^* := \frac{1+\sqrt{145}}{12} \approx 1.086799548233$, the operator $I_9 + t P_2$ lies in $\SEP$.
+\end{theorem}
+
+\begin{proof}
+For $0 \le t \le \tfrac{1}{2}$, $I_9 + t P_2$ lies in the GB ball since $\tfrac{1}{2} < \tfrac{1+2\sqrt{7}}{6}$. Assume $\tfrac{1}{2} \le t \le t_1^*$. By Lemma~\ref{lem:sr2}, pick unit $|\phi_1\rangle = s_0 |u_0 v_0\rangle + s_1 |u_1 v_1\rangle \in \ran(P_2)$ ($e := s_0 s_1 \in [0, \tfrac{1}{2}]$) and complete $\{|\phi_1\rangle, |\phi_2\rangle\}$ to an orthonormal basis of $\ran(P_2)$. Set $K_1 := K(\phi_1) = |\phi_1\rangle\langle\phi_1| + R_1 \in \SEP$ (Lemma~\ref{lem:k-op}), $D_1 := |u_0 v_0\rangle\langle u_0 v_0| + |u_1 v_1\rangle\langle u_1 v_1| \in \SEP$, $c := \tfrac{2t-1}{5}$, $y := \tfrac{c}{2}$, and $M := I_9 + t P_2 - c K_1 - y D_1$. Since $6(\tfrac{11}{10})^2 - \tfrac{11}{10} - 6 = \tfrac{4}{25} > 0$, we have $t_1^* < \tfrac{11}{10}$, so $0 \le c \le \tfrac{6}{25} < t$, $0 \le y \le \tfrac{3}{25} < 1$, and $ce \le y$. As $R_1$ and $D_1$ have disjoint diagonal supports, $M \succeq (1 - y) I_9 \succ 0$.
+
+Using $R_1 D_1 = 0$, $\langle\phi_1|R_1|\phi_1\rangle = 0$, $\langle\phi_1|D_1|\phi_1\rangle = 1$, $\langle\phi_1|\phi_2\rangle = 0$, $\Tr(R_1) = 2e$, $\Tr(R_1^2) = 2e^2$, $\Tr(D_1) = \Tr(D_1^2) = 2$, and $\langle\phi_2|c R_1 + y D_1|\phi_2\rangle \ge 0$, we obtain $\Tr(M) = 9 + 2t - c - 2ce - 2y > 0$ and $\Tr(M^2) \le 9 - 4ce - 4y + 2c^2 e^2 + 2y^2 + (t-c)^2 + t^2 + 2(t-c)(1-y) + 2t$. Let $G(t, e)$ be $\Tr(M)^2$ minus $8$ times this upper bound. Its $e^2$-coefficient is $-12c^2 \le 0$, so $\min_{e\in[0,1/2]} G(t, e) = \min\{G(t, 0), G(t, \tfrac{1}{2})\}$. Exact rational checks (\texttt{code/verify\_z4\_and\_all8.py}) confirm
+\[
+G(t, \tfrac{1}{2}) = -\frac{8}{5}(6t^2 - t - 6),
+\qquad
+G(t, 0) = \frac{229 + 44t - 204t^2}{25}.
+\]
+On $[\tfrac{1}{2}, t_1^*]$, $G(t, \tfrac{1}{2}) \ge 0$ by definition of $t_1^*$, and $G(t, 0) > 0$ by concavity since $G(\tfrac{1}{2}, 0) = 8 > 0$ and $G(\tfrac{11}{10}, 0) = \tfrac{764}{625} > 0$. Thus $\GB(M) \ge 0$, so $M \in \SEP$ and $I_9 + t P_2 \in \SEP$.
+\end{proof}
+
+Theorem~\ref{thm:thm1} surpasses Yu~\cite{Yu2026} ($t_{\mathrm{Yu}} = \tfrac{1+\sqrt{57}}{8} \approx 1.068729304409$) by $+0.018070243824$.
+
+\subsection{Baseline two-vector 2D certificate: \texorpdfstring{$t = \frac{5}{4} = 1.25$}{t = 5/4 = 1.25}}\label{sec:thm2a}
+
+We briefly record the symmetric 2D framework (Theorem~2A of our earlier draft), which motivates the stronger dynamic 6D certificate in Section~\ref{sec:thm2b}.
+
+\begin{theorem}[Baseline 2D certificate up to $t = \tfrac{5}{4}$]\label{thm:zeta2-125}
+For every rank-2 orthogonal projection $P_2$ on $\mathbb{C}^3 \otimes \mathbb{C}^3$ and every $0 \le t \le \tfrac{5}{4}$, the operator $I_9 + t P_2$ lies in $\SEP$.
+\end{theorem}
+
+\begin{proof}[Proof outline]
+By convexity of $\SEP$ it suffices to certify $t = \tfrac{5}{4}$. Pick unit $|\phi_1\rangle = s_0 |u_0 v_0\rangle + s_1 |u_1 v_1\rangle \in \ran(P_2)$ ($e_1 := s_0 s_1 \in [0, \tfrac{1}{2}]$) via Lemma~\ref{lem:sr2}, extend $\{|u_0\rangle, |u_1\rangle\}, \{|v_0\rangle, |v_1\rangle\}$ to orthonormal bases, and complete $\{|\phi_1\rangle, |\phi_2\rangle\}$ to an orthonormal basis of $\ran(P_2)$ with Schmidt decomposition
+\[
+|\phi_2\rangle = p |a_0 b_0\rangle + q |a_1 b_1\rangle + r |a_2 b_2\rangle,
+\qquad p \ge q \ge r \ge 0, \quad p^2 + q^2 + r^2 = 1.
+\]
+Hence $(q, r)$ lies in the compact domain
+\begin{equation}\label{eq:sigma-domain}
+\Sigma := \bigl\{(q, r) \in \mathbb{R}^2 : 0 \le r \le q,\; 2q^2 + r^2 \le 1\bigr\}
+\subset \bigl[0, \tfrac{3}{4}\bigr] \times \bigl[0, \tfrac{3}{5}\bigr].
+\end{equation}
+For rational $(y_1, y_{2,0}, y_{2,1}, c_2)$ with $0 < y_{2,1} \le y_{2,0}$, $c_1 := 2y_1 \le t$, $0 < c_2 \le t$, $\mu_1 := t - c_1$, $\mu_2 := t - c_2$, and $y_{2,2} := \min(y_{2,1}, c_2 qr)$, set $\Omega_{\mathrm{sep}} := c_1 K(\phi_1) + y_1 D_1 + c_2 K(\phi_2) + \sum_{k=0}^2 y_{2,k}|a_k b_k\rangle\langle a_k b_k| \in \SEP$ and $M := I_9 + t P_2 - \Omega_{\mathrm{sep}} = I_9 - A_1 - A_2$, where $S_1 := y_1 D_1 + c_1 R(\phi_1) = 2e_1 y_1 P_4^{(1)} + (1 - 2e_1) y_1 D_1$ and $S_2 := \sum_{k,l} D_{kl} |a_k b_l\rangle\langle a_k b_l|$ ($D_{kk} = y_{2,k}$, $D_{kl} = c_2 p_k p_l$ for $k \ne l$). Whenever $y_1 + m_{\max} \le 1$, we have $M \succeq 0$. Applying Miracle~\#1 (Lemma~\ref{lem:miracles}(1)), maximizing the resulting biaffine upper bound over the $9$ vertices of $\Delta_2 \times \Delta_2$, using the exact cancellation identity $\GB(M) \ge (\Tr M - 8)^2 + 8 - 8R(e_1)$, and noting the $e_1^2$-coefficient $-12c_1^2 \le 0$ (concavity in $e_1$), it suffices to verify $\Tr M > 0$ and $\min\{G(0), G(\tfrac{1}{2})\} > 0$. Across 12 exact rational presets, the pure-integer verifier \texttt{code/certify\_zeta2\_125.py} ($S = 10^9$) covers $\Sigma$ with $20{,}651$ boxes ($20{,}650$ certified across preset hit counts $[9413, 1653, 1002, 1083, 1615, 1688, 185, 582, 136, 1003, 44, 2246]$ plus $1$ empty corner box) and global minimum $\GB(M) \ge 632 \times 10^{-9} = +6.32 \times 10^{-7} > 0$ (exact integer margin replayed by \texttt{audit\_supplements.py --exact-margin}; \texttt{certify\_zeta2\_125.py} prints \texttt{+0.000001} at 6 decimals), closing $52.47\%$ of Yu's gap (spectrum $\bigl(\tfrac{9}{46}, \tfrac{9}{46}, (\tfrac{4}{46})^{[7]}\bigr)$, purity $\tfrac{137}{1058} \approx 0.129489603025$).
+\end{proof}
+
+\subsection{Theorem~\ref{thm:zeta2-1258}: Full-orbit zero-floating-point certification of \texorpdfstring{$\zeta_2 = \frac{629}{500} = 1.258$}{zeta\_2 = 629/500 = 1.258}}\label{sec:thm2b}
+
+To push substantially beyond $t = \tfrac{5}{4}$, we replace the symmetric operator $K(\phi_2)$ with the asymmetric 64-phase operator $K(\phi_2; w)$ from Lemma~\ref{lem:k-op}, upgrade the PSD check to the Schur criterion (Proposition~\ref{prop:miracle3}), incorporate Miracle~\#2 and an all-three orthogonality bonus on $\langle \phi_1 | S_2 | \phi_1 \rangle$, and switch to a dynamic 6D proof tree verified strictly in \texttt{\_\_int128} arithmetic.
+
+\begin{theorem}[Theorem 2B: Full-orbit absolute separability up to $t = \tfrac{629}{500}$]\label{thm:zeta2-1258}
+For every rank-2 orthogonal projection $P_2$ on $\mathbb{C}^3 \otimes \mathbb{C}^3$ and every $0 \le t \le \tfrac{629}{500} = 1.258$, the operator $I_9 + t P_2$ lies in $\SEP$.
+\end{theorem}
+
+Equivalently, the two-level spectrum $\bigl((\tfrac{1129}{5758})^{[2]}, (\tfrac{250}{2879})^{[7]}\bigr)$ (eigenvalue ratio $2.258$, purity $\tfrac{2149641}{16577282} \approx 0.129673911562 > \tfrac{1}{8}$) belongs to $\ASEP_{3,3}$. Relative to Theorem~\ref{thm:zeta2-125} ($t = \tfrac{5}{4}$), Theorem~\ref{thm:zeta2-1258} gains $+0.008$; relative to Yu~\cite{Yu2026} ($t_{\mathrm{Yu}} \approx 1.068729304409$), it gains $+0.189270696$ and closes \textbf{54.78\%} of $(t_{\mathrm{Yu}}, \sqrt{2}]$ (and \textbf{57.28\%} of the GB-to-APPT gap $(t_{\mathrm{GB}}, \sqrt{2}]$), leaving $(1.258, \sqrt{2}]$ of width $\approx 0.156213562373$ open.
+
+\begin{proof}
+By convexity of $\SEP$ and $I_9 \in \SEP$, it suffices to certify $t = \tfrac{629}{500}$. Retain the orthonormal pair $(|\phi_1\rangle, |\phi_2\rangle)$ and Schmidt decompositions of Theorem~\ref{thm:zeta2-125}, with $(q, r) \in \Sigma \subset [0, \tfrac{3}{4}] \times [0, \tfrac{3}{5}]$, $(p_0, p_1, p_2) = (p, q, r)$, $\alpha_k := |\langle a_k | u_2 \rangle|^2$, and $\beta_l := |\langle b_l | v_2 \rangle|^2$ ($\alpha, \beta \in \Delta_2$). Applying the unitary swap $F|xy\rangle = |yx\rangle$ preserves $\SEP$, $I_9$, rank-2 projections, and all Schmidt coefficients while swapping $\alpha \leftrightarrow \beta$; hence, before selecting certificate weights, we assume without loss of generality that $\alpha_0 \ge \beta_0$.
+
+\medskip
+\noindent\textbf{Step 1: Asymmetric separable subtraction and 6D cell specification.}
+The proof tree partitions the 6D domain $[0, \tfrac{3}{4}] \times [0, \tfrac{3}{5}] \times [0, 1]^4$ in coordinates $(q, r, \alpha_0, \alpha_1, \beta_0, \beta_1)$ (with $\alpha_2 = 1 - \alpha_0 - \alpha_1$, $\beta_2 = 1 - \beta_0 - \beta_1$) using exact closed-interval splits $[\ell, \lfloor(\ell+h)/2\rfloor + ((\ell+h)\bmod 2)] \cup [\lfloor(\ell+h)/2\rfloor, h]$ at scale $S = 10^9$ (zero gaps). Notice $t \cdot S = \tfrac{629 \times 10^9}{500} = 1{,}258{,}000{,}000$ is \emph{exact}. For each box $[q_{\mathrm{lo}}, q_{\mathrm{hi}}] \times [r_{\mathrm{lo}}, r_{\mathrm{hi}}] \times B_\alpha \times B_\beta$, empty boxes are pruned if $\alpha_0^{\mathrm{hi}} < \beta_0^{\mathrm{lo}}$, $r_{\mathrm{lo}} > q_{\mathrm{hi}}$, $2q_{\mathrm{lo}}^2 + r_{\mathrm{lo}}^2 > 1$, or if either polygon
+\[
+B_\alpha = \bigl\{(\alpha_0, \alpha_1, 1-\alpha_0-\alpha_1) \in \Delta_2 : \alpha_0 \in [\alpha_0^{\mathrm{lo}}, \alpha_0^{\mathrm{hi}}],\; \alpha_1 \in [\alpha_1^{\mathrm{lo}}, \alpha_1^{\mathrm{hi}}]\bigr\}
+\]
+or $B_\beta$ is empty. Each nonempty polygon is cut out by at most five half-planes, hence has at most $5$ vertices, all captured by testing the $8$ intersections of boundary lines $(\alpha_0^{\mathrm{lo}/\mathrm{hi}}, \alpha_1^{\mathrm{lo}/\mathrm{hi}})$ and $\alpha_0 + \alpha_1 = 1$.
+
+Each leaf \texttt{'L'} stores $8$ unsigned bytes giving exact hundredth-unit parameters
+\[
+(y_1, y_{2,0}, y_{2,1}, y_{2,2}^{\mathrm{cap}}, c_2, w_0, w_1, d_{\mathrm{base}})
+\]
+with $w_0, w_1 \ge \tfrac{1}{100}$, $0 \le d_{\mathrm{base}} \le \tfrac{99}{100}$, $y_1, y_{2,0}, y_{2,1}, y_{2,2}^{\mathrm{cap}}, c_2 \ge 0$, $c_1 := 2y_1 \le t$, and $c_2 \le t$. Set $w := (w_0, w_1, 1) \in \mathbb{R}_{>0}^3$, $\mu_1 := t - c_1 \ge 0$, $\mu_2 := t - c_2 \ge 0$, and $D_{kl} := c_2 p_k p_l (w_k / w_l)$ for $k \ne l$. Let $y_{2,2} := \min\bigl(y_{2,2}^{\mathrm{cap}}, y_{2,1}, \min_{k\ne l} D_{kl}^{\mathrm{lo}}\bigr) \ge 0$ (constant on the box) and $D_{kk} := y_{2,k}$. Define
+\[
+\Omega_{\mathrm{sep}} := c_1 K(\phi_1) + y_1 D_1 + c_2 K(\phi_2; w) + \sum_{k=0}^2 y_{2,k} |a_k b_k\rangle\langle a_k b_k| \in \SEP,
+\qquad
+M := I_9 + t P_2 - \Omega_{\mathrm{sep}}.
+\]
+By Lemma~\ref{lem:k-op}, $\Omega_{\mathrm{sep}} \in \SEP$. Again $M = (I_9 - S_1 - S_2) + \mu_1|\phi_1\rangle\langle\phi_1| + \mu_2|\phi_2\rangle\langle\phi_2|$ with $S_1 = 2e_1 y_1 P_4^{(1)} + (1 - 2e_1) y_1 D_1 \preceq y_1 P_4^{(1)}$ and $S_2 = \sum_{k,l=0}^2 D_{kl} |a_k b_l\rangle\langle a_k b_l| \succeq 0$. Notice $D_{kl} \ge 0$ for all $k, l$ (no ordering $y_{2,0} \ge y_{2,1}$ is assumed), and the verifier explicitly computes $m_{\max}^{\mathrm{hi}} := \max_{k,l} D_{kl}^{\mathrm{hi}}$, $m_{\mathrm{all}}^{\mathrm{lo}} := \min_{k,l} D_{kl}^{\mathrm{lo}}$, $m_4^{\mathrm{lo}} := \min_{0\le k,l\le 1} D_{kl}^{\mathrm{lo}}$, and $\Delta m := (m_4^{\mathrm{lo}} - m_{\mathrm{all}}^{\mathrm{lo}})_+$.
+
+\medskip
+\noindent\textbf{Step 2: Exact zero-$p_2$-dependency bounds.}
+Substituting $a := q^2$, $b := r^2$, and $p^2 = 1 - a - b$ removes interval dependency from $p^2$:
+\begin{itemize}[leftmargin=2em]
+\item $\langle \phi_2 | S_2 | \phi_2 \rangle = y_{2,0} + (y_{2,1} - y_{2,0}) a + (y_{2,2} - y_{2,0}) b$, bounded below using the exact sign of each coefficient over $[a_{\mathrm{lo}}, a_{\mathrm{hi}}] \times [b_{\mathrm{lo}}, b_{\mathrm{hi}}]$.
+\item Setting $c_k := \alpha_k + \beta_k$, we have $\langle \phi_2 | P_4^{(1)} | \phi_2 \rangle = 1 - \sum_{k=0}^2 p_k^2 c_k + |\langle u_2 v_2 | \phi_2 \rangle|^2 \ge q_{2,\mathrm{exact}}(\alpha, \beta)$, where
+\[
+q_{2,\mathrm{exact}}(\alpha, \beta) := \mathrm{ov}_{\mathrm{lb}} + \min_{(a,b) \in [a_{\mathrm{lo}}, a_{\mathrm{hi}}] \times [b_{\mathrm{lo}}, b_{\mathrm{hi}}]} \bigl[(1 - c_0) + (c_0 - c_1) a + (c_0 - c_2) b\bigr],
+\]
+and $\mathrm{ov}_{\mathrm{lb}} \ge 0$ is the outward-rounded Miracle~\#2 lower bound (Lemma~\ref{lem:miracles}(2)) on $|\langle u_2 v_2 | \phi_2 \rangle|^2$ (monotonic in $\alpha_k, \beta_k$, hence evaluated at $\alpha_k^{\mathrm{lo}}, \beta_k^{\mathrm{lo}}$).
+\item For $pq = \sqrt{a(1 - b - a)}$, letting $M_a := 1 - b_{\mathrm{lo}}$, the concave quadratic $x \mapsto x(M_a - x)$ on $[a_{\mathrm{lo}}, a_{\mathrm{hi}}]$ attains its maximum at $M_a / 2$ if $2a_{\mathrm{lo}} \le M_a \le 2a_{\mathrm{hi}}$ (bounded above in integer units by $\lceil M_a^2 / (4S) \rceil = \lfloor (M_a^2 + 4S - 1)/(4S) \rfloor$, avoiding the $0.25$-ULP truncation error at odd $M_a$) and otherwise at an endpoint $a_{\mathrm{lo}}$ or $a_{\mathrm{hi}}$; its minimum is bounded below at the endpoints with $1 - b_{\mathrm{hi}} - x$ clamped at $0$. Symmetrically for $pr = \sqrt{b(1 - a - b)}$.
+\end{itemize}
+
+\medskip
+\noindent\textbf{Step 3: Schur PSD test.}
+Since $\langle a_k b_l | P_4^{(1)} | a_k b_l \rangle = (1 - \alpha_k)(1 - \beta_l)$, the positive part $E := (S_2 - d_{\mathrm{base}} I_9)_+$ satisfies
+\[
+\Tr(E P_4^{(1)}) \le \sum_{k,l:\, D_{kl}^{\mathrm{hi}} > d_{\mathrm{base}}} (D_{kl}^{\mathrm{hi}} - d_{\mathrm{base}})(1 - \alpha_k)(1 - \beta_l),
+\]
+which is biaffine on $B_\alpha \times B_\beta$ and therefore attains its maximum at a vertex pair $(v_a, v_b) \in \operatorname{vert}(B_\alpha) \times \operatorname{vert}(B_\beta)$. By Proposition~\ref{prop:miracle3}, either $m_{\max}^{\mathrm{hi}} + y_1 \le 1$, or $1 - d_{\mathrm{base}} - y_1 > 0$ and
+\[
+m_{\max}^{\mathrm{hi}} + \frac{y_1}{1 - d_{\mathrm{base}} - y_1} \max_{v_a, v_b} \sum_{k,l:\, D_{kl}^{\mathrm{hi}} > d_{\mathrm{base}}} (D_{kl}^{\mathrm{hi}} - d_{\mathrm{base}})(1 - v_{a,k})(1 - v_{b,l}) \le 1,
+\]
+implies $y_1 P_4^{(1)} + S_2 \preceq I_9$ and hence $M \succeq 0$. Moreover, both branches enforce the universal invariant $0 \le D_{kl}^{\mathrm{lo}} \le D_{kl}^{\mathrm{hi}} \le 1$.
+
+\medskip
+\noindent\textbf{Step 4: All-three orthogonality bonus on $\langle \phi_1 | S_2 | \phi_1 \rangle$.}
+For every $j \in \{0, 1, 2\}$, Cauchy--Schwarz and $\max(s_0, s_1) \le 1$ give
+\[
+|\langle a_j b_j | \phi_1 \rangle|
+= |s_0 \langle a_j | u_0 \rangle \langle b_j | v_0 \rangle + s_1 \langle a_j | u_1 \rangle \langle b_j | v_1 \rangle|
+\le \sqrt{(1 - \alpha_j)(1 - \beta_j)} \le \sqrt{(1 - \alpha_j^{\mathrm{lo}})(1 - \beta_j^{\mathrm{lo}})}.
+\]
+From $\langle \phi_1 | \phi_2 \rangle = 0$, we have $p_{k_{\mathrm{ex}}} |\langle a_{k_{\mathrm{ex}}} b_{k_{\mathrm{ex}}} | \phi_1 \rangle| \le \sum_{j \ne k_{\mathrm{ex}}} p_j |\langle a_j b_j | \phi_1 \rangle|$ for every $k_{\mathrm{ex}} \in \{0, 1, 2\}$. Hence $|\langle a_{k_{\mathrm{ex}}} b_{k_{\mathrm{ex}}} | \phi_1 \rangle| \le o_{\mathrm{ub}}$, where
+\[
+o_{\mathrm{ub}} := \min\!\left\{1,\; \sqrt{(1-\alpha_{k_{\mathrm{ex}}}^{\mathrm{lo}})(1-\beta_{k_{\mathrm{ex}}}^{\mathrm{lo}})},\; \frac{\sum_{j\ne k_{\mathrm{ex}}} p_j^{\mathrm{hi}}\sqrt{(1-\alpha_j^{\mathrm{lo}})(1-\beta_j^{\mathrm{lo}})}}{p_{k_{\mathrm{ex}}}^{\mathrm{lo}}}\right\}
+\]
+(omitting the third term if $p_{k_{\mathrm{ex}}}^{\mathrm{lo}} = 0$). Setting $m_8^{\mathrm{lo}} := \min_{(k,l)\ne(k_{\mathrm{ex}}, k_{\mathrm{ex}})} D_{kl}^{\mathrm{lo}}$, whenever $m_8^{\mathrm{lo}} > D_{k_{\mathrm{ex}}, k_{\mathrm{ex}}}^{\mathrm{lo}}$ we obtain
+\[
+\langle \phi_1 | S_2 | \phi_1 \rangle
+\ge m_8^{\mathrm{lo}} - (m_8^{\mathrm{lo}} - D_{k_{\mathrm{ex}}, k_{\mathrm{ex}}}^{\mathrm{lo}})\, o_{\mathrm{ub}}^2.
+\]
+Taking the maximum with $m_{\mathrm{all}}^{\mathrm{lo}}$ over $k_{\mathrm{ex}} \in \{0, 1, 2\}$ yields a lower bound $\mathrm{orth}_{\mathrm{bon}}$ that holds uniformly for all $e_1 \in [0, \tfrac{1}{2}]$ (because it uses the universal bound $\max(s_0, s_1) \le 1$).
+
+\medskip
+\noindent\textbf{Step 5: Convexity-preserving vertex bounds and concavity in $e_1$.}
+Write $2\Tr(A_1 A_2) = 2\bigl[2e_1\,\mathrm{term}_1 + (1 - 2e_1)\,\mathrm{term}_0\bigr]$, where
+\begin{align*}
+\mathrm{term}_1 &:= y_1\bigl[\Tr(P_4^{(1)} S_2) - \mu_2\langle\phi_2|P_4^{(1)}|\phi_2\rangle\bigr] - \mu_1\langle\phi_1|S_2|\phi_1\rangle, \\
+\mathrm{term}_0 &:= y_1\bigl[\Tr(D_1 S_2) - \mu_2\langle\phi_2|D_1|\phi_2\rangle\bigr] - \mu_1\langle\phi_1|S_2|\phi_1\rangle.
+\end{align*}
+\begin{itemize}[leftmargin=2em]
+\item \emph{Bound on $\mathrm{term}_1$:} For any $(\gamma, \gamma_1) \in [0, 1]^2$, define the \emph{exact real-valued} function
+\[
+H(\alpha, \beta) := y_1 \tau(\alpha, \beta) - y_1 \mu_2 \gamma\, q_{2,\mathrm{exact}}(\alpha, \beta) - \mu_1\bigl(m_{\mathrm{all}}^{\mathrm{lo}} + \gamma_1 \Delta m (\alpha_2 + \beta_2 - 1)\bigr),
+\]
+where $\tau(\alpha, \beta) := \sum_{k,l} D_{kl}^{\mathrm{hi}}(1 - \alpha_k)(1 - \beta_l)$. Notice $q_{2,\mathrm{exact}}(\alpha, \beta)$ is kept \emph{signed} (never clamped with $\max(0, \cdot)$!). Since a pointwise minimum of affine functions is concave, $q_{2,\mathrm{exact}}$ is concave in $\alpha$ for fixed $\beta$; multiplying by $-y_1 \mu_2 \gamma \le 0$ makes it convex in $\alpha$, while the remaining terms are affine in $\alpha$. By Bauer's maximum principle, $\max_{\alpha \in B_\alpha} H(\alpha, \beta) = \max_{v_a \in \operatorname{vert}(B_\alpha)} H(v_a, \beta)$; applying the same argument in $\beta$ gives $\max_{B_\alpha \times B_\beta} H(\alpha, \beta) = \max_{(v_a, v_b)} H(v_a, v_b)$. Only \emph{after} this exact reduction does the verifier evaluate an outward-rounded \texttt{\_\_int128} upper bound at each finite vertex pair $(v_a, v_b)$ (using signed multiplication \texttt{neg\_yugq\_hi} and \texttt{mul\_lo\_signed}), yielding $\mathrm{term}_1 \le \mathrm{best}_{c1}$ (also taking the minimum with bounds using $\mathrm{orth}_{\mathrm{bon}}$ and $m_{\mathrm{all}}^{\mathrm{lo}} + \Delta m(\alpha_2^{\mathrm{lo}} + \beta_2^{\mathrm{lo}} - 1)_+$).
+\item \emph{Bound on $\mathrm{term}_0$:} Since $0 \preceq D_1 \preceq P_4^{(1)}$, $\Tr D_1 = 2$, $S_2 \preceq m_{\max}^{\mathrm{hi}} I_9$, and $\mu_2 \langle\phi_2|D_1|\phi_2\rangle \ge 0$, we have $\Tr(D_1 S_2) \le \min(2m_{\max}^{\mathrm{hi}}, \tau(\alpha, \beta))$. Separating the two branches \emph{outside} the vertex maximum yields
+\[
+\max_{(\alpha,\beta) \in B_\alpha \times B_\beta} \mathrm{term}_0
+\le \min\Bigl(\max_{v_a, v_b}\bigl(2y_1 m_{\max}^{\mathrm{hi}} - \mu_1 q_t\bigr),\; \max_{v_a, v_b}\bigl(y_1 \tau - \mu_1 q_t\bigr)\Bigr) =: \mathrm{best}_{c0}
+\]
+for every $\gamma_1 \in [0, 1]$, where $q_t := m_{\mathrm{all}}^{\mathrm{lo}} + \gamma_1 \Delta m (\alpha_2 + \beta_2 - 1)$, as well as the direct bound $y_1 \min(2m_{\max}^{\mathrm{hi}}, \max \tau) - \mu_1 q_{1,0}$.
+\end{itemize}
+Because $\mathrm{best}_{c0}$ and $\mathrm{best}_{c1}$ do not depend on $e_1$, the resulting bound $G_{\mathrm{box}}(e_1) = (\Tr M - 8)^2 + 8 - 8R(e_1)$ has $e_1^2$-coefficient $-12c_1^2 \le 0$ for every instance in the box; hence $\GB(M) \ge \min\{G_{\mathrm{box}}(0), G_{\mathrm{box}}(\tfrac{1}{2})\}$.
+
+\medskip
+\noindent\textbf{Step 6: Zero-floating-point \texttt{\_\_int128} verification and overflow audit.}
+The verifier \texttt{code/\allowbreak certify\_zeta2\_dyn\_int128.c} uses exclusively signed 128-bit integer arithmetic (\texttt{\_\_int128}, upper bound $2^{127} - 1 \approx 1.7014 \times 10^{38}$) with no \texttt{float}, no \texttt{double}, and no \texttt{-lm}. Before the Schur PSD filter, for any valid \texttt{uint8\_t} leaf ($w_0, w_1 \ge 0.01$, all bytes $\le 2.55$, $c_2 \le 1.258$), we have $D_{kl}^{\mathrm{hi}} \le 320.79 S$, the largest actual pre-PSD intermediate (the Schur numerator) is $\le 1.82 \times 10^{21} < 2^{71}$, and even a hypothetical pre-PSD $Q_2^{\mathrm{hi}}$ multiplication numerator is $\le 1.03 \times 10^{23} < 2^{77} \ll 2^{127} - 1$ (over $2^{50}\times$ headroom). After the Schur filter, $D_{kl}^{\mathrm{hi}} \le S$, the actual $Q_2^{\mathrm{hi}}$ multiplication numerator is $< 2^{60}$, and $d_8^2 < 2^{66}$ (\texttt{code/\allowbreak audit\_v2\_supplements.py}).
+
+Compiled with \texttt{clang -O3 -Wall -Wextra -Werror}, disassembly of the verifier's own text section (\texttt{bin/\allowbreak certify\_zeta2\_dyn\_int128}) via \texttt{objdump -d} against an extended AArch64 NEON/\allowbreak FP/\allowbreak SVE/\allowbreak BF16 and x86 SSE/\allowbreak AVX/\allowbreak x87 pattern set reports
+\[
+\texttt{DISASM\_TOTAL\_INSNS=5849},\quad
+\texttt{TRUE\_FP\_INSNS=0},\quad
+\texttt{MATH\_FP\_REGS=0},
+\]
+with \texttt{BULK\_Q\_MOVES=128} integer-only \texttt{\_\_int128} zero/copy operations (\texttt{movi.2d v0,\#0}, \texttt{stp/\allowbreak str/\allowbreak ldp/\allowbreak ldr qN}; dynamically linked libc calls are outside the text-section scan). Running it on the bundled proof tree \texttt{code/\allowbreak z2\_1258\_sound.bin} ($47{,}632{,}756$ bytes, SHA-256 \texttt{81560176...ef270f}, optionally rebuildable via \texttt{./reproduce.sh --rebuild-tree}) returns:
+\begin{multline*}
+\texttt{ok=4206381,\quad empty=454189,\quad fail=0,} \\
+\texttt{pos=47632756/47632756,\quad min\_GB\_lo=+19848/10\^{}9\ [PASS]}.
+\end{multline*}
+All $4/4$ built-in tamper tests are rejected: bumping $t$ by $+0.001$ (\texttt{fail=1082098}), truncating $1$ byte, appending $1$ trailing byte, and setting the first \texttt{'L'} leaf's $y_1$ to $0$ (\texttt{fail=1}). An independent pure-Python verifier (\texttt{code/\allowbreak verify\_z2\_dyn\_py\_cross.py}) parses $100\%$ of the tree to exact EOF ($4{,}660{,}569$ splits, $454{,}189$ empty, $4{,}206{,}381$ certified) and re-verifies $18{,}791$ sampled leaves (first $100$ \texttt{'L'} + every 250th \texttt{'L'}, first $50$ \texttt{'E'} + every 250th \texttt{'E'}), giving \texttt{min\_sampled\_GB=+20499/10\^{}9 [PASS]}. Thus $M \in \SEP$ and $I_9 + \tfrac{629}{500} P_2 = M + \Omega_{\mathrm{sep}} \in \SEP$.
+\end{proof}
+
+\subsection{Exact \texorpdfstring{$\mathbb{Q}(\sqrt{2})$}{Q(sqrt(2))} separable identity on \texorpdfstring{$P_2^{\mathrm{asym}}$}{P\_2\^{}asym}}\label{sec:prop5}
+
+\begin{proposition}[Exact APPT-endpoint decomposition on $P_2^{\mathrm{asym}}$]\label{prop:asym-sqrt2}
+Let $|b_{01}\rangle := \frac{|01\rangle - |10\rangle}{\sqrt{2}}$, $|b_{12}\rangle := \frac{|12\rangle - |21\rangle}{\sqrt{2}}$, $P_2^{\mathrm{asym}} := |b_{01}\rangle\langle b_{01}| + |b_{12}\rangle\langle b_{12}|$, $|\psi_2\rangle := \frac{|00\rangle - \sqrt{2}|11\rangle + |22\rangle}{2}$, and $|\psi_{02}\rangle := \frac{|00\rangle - |22\rangle}{\sqrt{2}}$. Then
+\[
+I_9 + \sqrt{2}\, P_2^{\mathrm{asym}} = 2 K^\Gamma(\psi_2) + K^\Gamma(\psi_{02}) + |01\rangle\langle 01| + |10\rangle\langle 10| + |12\rangle\langle 12| + |21\rangle\langle 21| \;\in\; \SEP.
+\]
+\end{proposition}
+
+\begin{proof}
+Absorbing the minus signs of $|\psi_2\rangle$ and $|\psi_{02}\rangle$ into the local orthonormal basis vectors $|b_1\rangle = -|1\rangle$ (for $|\psi_2\rangle$) and $|b_2\rangle = -|2\rangle$ (for $|\psi_{02}\rangle$), Lemma~\ref{lem:k-op} implies $K^\Gamma(\psi_2), K^\Gamma(\psi_{02}) \in \SEP$ (as 64-phase and 16-phase averages of pure product projectors, since $s_1 = 0$ in $|\psi_{02}\rangle$). Under partial transpose $\Gamma$ (which maps $|jj\rangle\langle kk| \mapsto |jk\rangle\langle kj|$ and fixes diagonal entries):
+\begin{itemize}[leftmargin=2em]
+\item $2K^\Gamma(\psi_2)$ has diagonal $\tfrac{1}{2}, 1, \tfrac{1}{2}$ on $|00\rangle, |11\rangle, |22\rangle$, $\tfrac{\sqrt{2}}{2}$ on $|01\rangle, |10\rangle, |12\rangle, |21\rangle$, and $\tfrac{1}{2}$ on $|02\rangle, |20\rangle$, with off-diagonal entries $-\tfrac{\sqrt{2}}{2}$ on $|01\rangle\langle 10|, |10\rangle\langle 01|, |12\rangle\langle 21|, |21\rangle\langle 12|$ and $+\tfrac{1}{2}$ on $|02\rangle\langle 20|, |20\rangle\langle 02|$;
+\item $K^\Gamma(\psi_{02})$ has diagonal $\tfrac{1}{2}$ on $|00\rangle, |22\rangle, |02\rangle, |20\rangle$ and off-diagonal $-\tfrac{1}{2}$ on $|02\rangle\langle 20|, |20\rangle\langle 02|$.
+\end{itemize}
+Adding $|01\rangle\langle 01| + |10\rangle\langle 10| + |12\rangle\langle 12| + |21\rangle\langle 21|$ cancels the $|02\rangle\langle 20|$ terms and matches $I_9 + \sqrt{2}\, P_2^{\mathrm{asym}}$ in all $81$ entries over $\mathbb{Q}(\sqrt{2})$ ($0/81$ diffs; \texttt{code/\allowbreak audit\_v2\_supplements.py}).
+\end{proof}
+
+Proposition~\ref{prop:asym-sqrt2} reaches the exact APPT boundary $t = \sqrt{2}$ on the \emph{single} subspace $P_2^{\mathrm{asym}}$; it does not cover general rank-2 projections $P_2$, which remain open on $(1.258, \sqrt{2}]$.
+
+\section{Unified B\'ezout--Gurvits--Barnum Theorem for \texorpdfstring{$\zeta_5, \zeta_6, \zeta_7$}{zeta\_5, zeta\_6, zeta\_7}}\label{sec:z567}
+
+(Following the upstream naming convention, we refer to Theorem~\ref{thm:bezout-gb} as a ``B\'ezout--GB'' test, although Lemma~\ref{lem:bezout} invokes the projective dimension theorem.)
+
+\begin{theorem}[General spectral B\'ezout--GB test]\label{thm:bezout-gb}
+Let $A \succeq 0$ be any nonzero operator on $\mathbb{C}^3 \otimes \mathbb{C}^3$ with ordered eigenvalues $\lambda_1 \ge \dots \ge \lambda_9 \ge 0$ and trace $T = \sum_{i=1}^9 \lambda_i$. Fix $k \in \{5, 6, 7\}$ and set $m := k - 4 \in \{1, 2, 3\}$. If there exists $x \in [0, \lambda_k]$ such that
+\begin{equation}\label{eq:bezout-gb}
+(T - m x)^2 \ge 8\bigl(\Tr(A^2) - 2 m x \lambda_k + m x^2\bigr),
+\end{equation}
+then $A$ is absolutely separable ($U A U^* \in \SEP$ for all $U \in U(9)$). Moreover, the slack $h(x) := (T - mx)^2 - 8(\Tr(A^2) - 2mx\lambda_k + mx^2)$ is strictly concave in $x$, so $x^* := \min\!\bigl(\lambda_k, \max(0, \frac{8\lambda_k - T}{8 - m})\bigr)$ maximizes~\eqref{eq:bezout-gb}, and the test is never weaker than the Gurvits--Barnum ball~\eqref{eq:gb-def}.
+\end{theorem}
+
+\begin{proof}
+Since~\eqref{eq:bezout-gb} depends only on the spectrum of $A$, it suffices to prove $A \in \SEP$. Let $P_k$ be the orthogonal projection onto a $k$-dimensional $A$-invariant subspace $V_k$ spanned by eigenvectors for $\lambda_1, \dots, \lambda_k$ (so $A \succeq \lambda_k P_k$). By Lemma~\ref{lem:bezout}, $V_k$ contains $m = k - 4$ mutually orthogonal unit product vectors $|p_1\rangle, \dots, |p_m\rangle$. Put $\Pi_m := \sum_{j=1}^m |p_j\rangle\langle p_j| \in \SEP$; then $\Pi_m^2 = \Pi_m$, $\Tr \Pi_m = m$, $\Pi_m \preceq P_k$, and $\Tr(A \Pi_m) \ge \lambda_k \Tr(P_k \Pi_m) = m\lambda_k$. For any $x \in [0, \lambda_k]$, $R := A - x \Pi_m \succeq A - \lambda_k P_k \succeq 0$, with $\Tr R = T - mx > 0$ (if $\lambda_k = 0$ then $x = 0$ and $\Tr R = T > 0$; if $\lambda_k > 0$ then $\Tr R \ge (k - m)\lambda_k = 4\lambda_k > 0$). Moreover, $\Tr(R^2) = \Tr(A^2) - 2x\Tr(A\Pi_m) + mx^2 \le \Tr(A^2) - 2mx\lambda_k + mx^2$, so~\eqref{eq:bezout-gb} implies $\GB(R) \ge 0$, hence $R \in \SEP$ and $A = R + x\Pi_m \in \SEP$. Finally, $h'(x) = -2m[(8-m)x - (8\lambda_k - T)]$ and $h''(x) = -2m(8-m) < 0$, confirming strict concavity and optimality of $x^*$, with $h(x^*) \ge h(0) = \GB(A)$.
+\end{proof}
+
+\begin{corollary}[Exact radical thresholds for $\zeta_5, \zeta_6, \zeta_7$]\label{cor:z567}
+For every rank-$k$ orthogonal projection $P_k$ on $\mathbb{C}^3 \otimes \mathbb{C}^3$, $I_9 + t P_k \in \SEP$ for all $t$ in the exact intervals below (with $\xi_k^{\mathrm{Bez}} = t_k^{\mathrm{Bez}}/(1 + t_k^{\mathrm{Bez}})$):
+\begin{enumerate}[label=(\arabic*),leftmargin=2.2em]
+\item \textbf{$\zeta_5$ ($k = 5, m = 1$):} $0 \le t \le t_5^{\mathrm{Bez}} = \dfrac{1 + \sqrt{7}}{3} \approx 1.215250437022$ ($\xi_5^{\mathrm{Bez}} \approx 0.548583770355$), exceeding $t_{\mathrm{GB}} = \tfrac{5+4\sqrt{10}}{15}$ by $+0.038643061$ ($7.25\%$ of the GB-to-APPT gap) and $t_{\mathrm{Tran}} = 1$ by $+0.215250$.
+\item \textbf{$\zeta_6$ ($k = 6, m = 2$):} $0 \le t \le t_6^{\mathrm{Bez}} = \dfrac{2 + 3\sqrt{2}}{4} \approx 1.560660171780$ ($\xi_6^{\mathrm{Bez}} \approx 0.609475708249$), exceeding $t_{\mathrm{GB}} = \tfrac{3}{2}$ by $+0.060660172$ ($12.13\%$ of the GB-to-APPT gap) and $t_{\mathrm{Tran}} = 1$ by $+0.560660$.
+\item \textbf{$\zeta_7$ ($k = 7, m = 3$):} $0 \le t \le t_7^{\mathrm{Bez}} = 1 + \dfrac{\sqrt{10}}{2} \approx 2.581138830084$ ($\xi_7^{\mathrm{Bez}} \approx 0.720759220056$), exceeding $t_{\mathrm{GB}} = 1 + \tfrac{4\sqrt{7}}{7}$ by $+0.069280938$ ($2.99\%$ of the GB-to-APPT gap) and $t_{\mathrm{Tran}} = 2$ by $+0.581139$.
+\end{enumerate}
+\end{corollary}
+
+\begin{proof}
+For $A = I_9 + t P_k$, $\lambda_k = 1 + t$, $T = 9 + kt$, and $\Tr(A^2) = 9 + 2kt + kt^2$. For $0 \le t < \tfrac{1}{8-k} < t_{\mathrm{GB}}$, take $x = 0$. For $t \ge \tfrac{1}{8-k}$, $x_{\mathrm{opt}}(t) := \tfrac{(8-k)t - 1}{8-m} \in [0, t] \subset [0, \lambda_k]$ (since $k - m = 4 > 0$). Substituting into~\eqref{eq:bezout-gb} yields exact concave quadratics (verified in \texttt{code/certify\_bezout\_z567.py} and upper-bracketed in \texttt{code/audit\_supplements.py}):
+\begin{align*}
+Q_5(t) &= -\frac{32}{7}(3t^2 - 2t - 2) && \bigl(\text{nonnegative on } [0,\, \tfrac{1+\sqrt{7}}{3}]\bigr), \\
+Q_6(t) &= -\frac{4}{3}(8t^2 - 8t - 7) && \bigl(\text{nonnegative on } [0,\, \tfrac{2+3\sqrt{2}}{4}]\bigr), \\
+Q_7(t) &= -\frac{16}{5}(2t^2 - 4t - 3) && \bigl(\text{nonnegative on } [0,\, 1+\tfrac{\sqrt{10}}{2}]\bigr).
+\end{align*}
+Applying Theorem~\ref{thm:bezout-gb} completes the proof.
+\end{proof}
+
+\noindent\emph{Exact verification.} \texttt{code/certify\_bezout\_z567.py} brackets each root to $10^{-12}$, rejects tampered values $t_{\mathrm{hi}} + 10^{-9}$ ($-2.419 \times 10^{-8}$, $-2.263 \times 10^{-8}$, $-2.024 \times 10^{-8}$), verifies monotonicity on $500$ random ordered rational spectra per $k$, and rescues $181/200$ ($k=5$), $198/200$ ($k=6$), and $167/200$ ($k=7$) near-boundary perturbed spectra from $\GB(A) < 0$ to AS.
+
+\section{Breaking the Gurvits--Barnum Ball on \texorpdfstring{$\zeta_4$: $I_9 + t P_4$}{zeta\_4: I\_9 + t P\_4}}\label{sec:zeta4}
+
+Because Lemma~\ref{lem:bezout} yields no product vector in a 4-dimensional subspace, $\zeta_4$ was the final open two-level ray stuck at $t_{\mathrm{GB}} = \tfrac{1+\sqrt{10}}{4}$. Here we first establish the exact single-product threshold $p_{\mathrm{need}} = \tfrac{8+\sqrt{10}}{18} \approx 0.620127$ and elementary bound $\tfrac{38+2\sqrt{21}}{85} \approx 0.554884$ (Proposition~\ref{prop:zeta4}), and then cross $p_{\mathrm{need}}$ unconditionally via a complex Haar 3-design and APPT cubic-moment proof (Theorem~\ref{thm:zeta4-v3}).
+
+\subsection{Elementary overlap bound and single-product GB threshold}\label{sec:prop4}
+
+\begin{proposition}[Elementary overlap bound and 1-product GB threshold for $P_4$]\label{prop:zeta4}
+Let $P_4$ be any rank-4 orthogonal projection on $\mathbb{C}^3 \otimes \mathbb{C}^3$, and let $p := \max_{\|a\|=\|b\|=1} \langle ab | P_4 | ab \rangle$.
+\begin{enumerate}[label=(\arabic*),leftmargin=2.2em]
+\item We have $9p - 2\sqrt{p(1-p)} \ge 4$, and therefore
+\begin{equation}\label{eq:p4-lb}
+p \ge \frac{38 + 2\sqrt{21}}{85} \approx 0.554884133999
+\qquad\Bigl(\text{and in particular } p \ge \frac{6}{11} \approx 0.545454545455\Bigr).
+\end{equation}
+\item Strictly improving upon $t_{\mathrm{GB}} = \frac{1+\sqrt{10}}{4} \approx 1.040569415042$ on $I_9 + t P_4$ by subtracting a single rank-1 product projector $x|ab\rangle\langle ab|$ ($x > 0$) requires
+\[
+p > p_{\mathrm{need}} := \frac{1}{2} + \frac{1}{8 t_{\mathrm{GB}}} = \frac{8 + \sqrt{10}}{18} \approx 0.620126536676.
+\]
+\item Let $P_{\Lambda^2} := \frac{1}{2}(I_9 - F)$ (where $F|xy\rangle = |yx\rangle$) and $|\Omega_0\rangle := \frac{1}{\sqrt{3}}(|00\rangle + |11\rangle + |22\rangle)$. Then $P_4^* := P_{\Lambda^2} + |\Omega_0\rangle\langle\Omega_0|$ is a rank-4 orthogonal projection attaining global maximum overlap $\tfrac{5}{6}$ at $|a\rangle = \frac{1}{\sqrt{2}}(|0\rangle + i|1\rangle)$, $|b\rangle = \frac{1}{\sqrt{2}}(|0\rangle - i|1\rangle)$.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+(1) Choose local orthonormal bases so that $\langle 00 | P_4 | 00 \rangle = p$, and put $p_{ij} := \langle ij | P_4 | ij \rangle \le p$. First-order maximality along $|0\rangle \to \cos\theta|0\rangle + e^{i\phi}\sin\theta|i\rangle$ (and symmetrically on the second factor) gives $\langle 00 | P_4 | i0 \rangle = \langle 00 | P_4 | 0j \rangle = 0$ for $i, j \in \{1, 2\}$. Thus $|w\rangle := P_4|00\rangle - p|00\rangle \in \mathbb{C}^2 \otimes \mathbb{C}^2$ satisfies $\|w\|^2 = p(1 - p)$; by a local Schmidt decomposition fixing $|0\rangle$, assume $|w\rangle = s_1|11\rangle + s_2|22\rangle$ with $s_1, s_2 \ge 0$, $s_1^2 + s_2^2 = p(1 - p)$. Varying $|a(\theta)\rangle = \cos\theta|0\rangle + e^{i\phi}\sin\theta|k\rangle$, $|b(\theta)\rangle = \cos\theta|0\rangle + e^{i\psi}\sin\theta|k\rangle$ ($k \in \{1, 2\}$), the $\theta^2$-coefficient is nonpositive for all $\phi, \psi \in \mathbb{R}$, yielding $p_{k0} + p_{0k} \le 2p - 2|\langle k0|P_4|0k\rangle| - 2s_k \le 2p - 2s_k$. Summing all nine diagonal entries and using $s_1 + s_2 \ge \sqrt{s_1^2 + s_2^2} = \sqrt{p(1-p)}$ gives $4 = \Tr P_4 \le 9p - 2\sqrt{p(1-p)}$. Thus $p \ge \tfrac{4}{9}$; on $[\tfrac{4}{9}, \tfrac{1}{2}]$, $2\sqrt{p(1-p)} \ge \tfrac{4\sqrt{5}}{9}$, so $9p - 2\sqrt{p(1-p)} \le \tfrac{9}{2} - \tfrac{4\sqrt{5}}{9} < 4$ ($320 > 81$). Hence $p > \tfrac{1}{2}$, and squaring $9p - 4 \ge 2\sqrt{p(1-p)}$ gives $85p^2 - 76p + 16 \ge 0$, i.e., $p \ge \tfrac{38+2\sqrt{21}}{85}$ (and since $\sqrt{p(1-p)} \ge 1 - p$, also $p \ge \tfrac{6}{11}$).
+
+(2) For $R(x) = I_9 + t P_4 - x|ab\rangle\langle ab|$ with $t \ge 0$, $x \ge 0$, and $p \le p_{\mathrm{need}} = \tfrac{1}{2} + \tfrac{1}{8t_{\mathrm{GB}}} = \tfrac{8+\sqrt{10}}{18}$, we have $\GB(R(x)) \le g(t, x) := (9 + 8t - 16t^2) + 2(\tfrac{t}{t_{\mathrm{GB}}} - 1)x - 7x^2$. At $t = t_{\mathrm{GB}}$, $g(t_{\mathrm{GB}}, x) = -7x^2 < 0$ for $x > 0$. For $t > t_{\mathrm{GB}}$, maximizing over $x \ge 0$ gives $\Phi(t) := 9 + 8t - 16t^2 + \tfrac{1}{7}(\tfrac{t}{t_{\mathrm{GB}}} - 1)^2$, which satisfies $\Phi(t_{\mathrm{GB}}) = 0$, $\Phi'(t_{\mathrm{GB}}) = 8 - 32t_{\mathrm{GB}} = -8\sqrt{10} < 0$, and $\Phi''(t) = -32 + \tfrac{2}{7t_{\mathrm{GB}}^2} < 0$, so $\Phi(t) < 0$ for all $t > t_{\mathrm{GB}}$.
+
+(3) Since $F|\Omega_0\rangle = |\Omega_0\rangle$, $P_{\Lambda^2}|\Omega_0\rangle = 0$ and $\rank P_4^* = 4$. For $|a\rangle = \tfrac{1}{\sqrt{2}}(|0\rangle + i|1\rangle)$ and $|b\rangle = \tfrac{1}{\sqrt{2}}(|0\rangle - i|1\rangle)$, we have $\langle a | b \rangle = 0$ and $|\langle \Omega_0 | ab \rangle|^2 = \tfrac{1}{3}$, so $\langle ab | P_4^* | ab \rangle = \tfrac{1}{2}(1 - |\langle a|b\rangle|^2) + |\langle \Omega_0 | ab \rangle|^2 = \tfrac{1}{2} + \tfrac{1}{3} = \tfrac{5}{6}$, attaining both summands' global maxima simultaneously.
+\end{proof}
+
+\subsection{Theorem~\ref{thm:zeta4-v3}: Breaking the Gurvits--Barnum ball on \texorpdfstring{$\zeta_4$}{zeta\_4}}\label{sec:thm4v3}
+
+\begin{theorem}[Theorem 4 v3: Breaking the GB ball on $\zeta_4$]\label{thm:zeta4-v3}
+For every rank-4 orthogonal projection $P_4$ on $\mathbb{C}^3 \otimes \mathbb{C}^3$,
+\begin{equation}\label{eq:p4-3design}
+p_{\max}(P_4) := \max_{\|a\|=\|b\|=1} \langle ab | P_4 | ab \rangle \;>\; \frac{317}{500} = 0.634.
+\end{equation}
+Consequently, $I_9 + t P_4 \in \SEP$ for every rank-4 orthogonal projection $P_4$ and every
+\[
+0 \le t \le t_4 := \frac{260161}{250000} = 1.040644 \;>\; t_{\mathrm{GB}} = \frac{1+\sqrt{10}}{4} \approx 1.040569415042,
+\]
+a strict gain of $+0.000074585$ over the Gurvits--Barnum ball ($0.0311\%$ of the GB-to-APPT gap). Together with Theorem~\ref{thm:zeta2-1258} and Corollary~\ref{cor:z567}, \emph{all five} open two-level extreme rays ($\zeta_2, \zeta_4, \zeta_5, \zeta_6, \zeta_7$) strictly break the GB ball.
+\end{theorem}
+
+In normalized form, the spectrum $\bigl((\tfrac{510161}{3290644})^{[4]}, (\tfrac{62500}{822661})^{[5]}\bigr)$ (eigenvalue ratio $2.040644$, purity $\approx 0.1250013614131817 > \tfrac{1}{8}$) lies in $\ASEP_{3,3}$.
+
+\begin{proof}
+Suppose for contradiction that $p_{\max}(P_4) \le p$ for $p := \tfrac{317}{500}$. Put $B := p I_9 - P_4$, and for unit $|a\rangle, |b\rangle \in \mathbb{C}^3$ define the $3 \times 3$ Hermitian compressions $B(a) := (\langle a| \otimes I_3) B (|a\rangle \otimes I_3)$ and $B(b) := (I_3 \otimes \langle b|) B (I_3 \otimes |b\rangle)$. By hypothesis, $B(a) \succeq 0$ and $B(b) \succeq 0$ for all unit $|a\rangle, |b\rangle \in \mathbb{C}^3$. Put $B_A := \Tr_B(B) = 3p I_3 - \rho_A$, $B_B := \Tr_A(B) = 3p I_3 - \rho_B$ (where $\rho_A = \Tr_B P_4$, $\rho_B = \Tr_A P_4$), $a := \tfrac{\Tr B}{3} = \tfrac{9p-4}{3} > 0$, $u_A := \Tr((B_A - a I_3)^2) \ge 0$, and $u_B := \Tr((B_B - a I_3)^2) \ge 0$. Since $\langle a | B_A | a \rangle = \Tr B(a) \ge 0$ for all unit $|a\rangle$, we have $B_A \succeq 0$ and likewise $B_B \succeq 0$. Notice also $\Tr B = 9p - 4$, $\Tr(B^2) = 5p^2 + 4(1-p)^2 = 9p^2 - 8p + 4$, $\Tr(B^3) = 5p^3 - 4(1-p)^3$, $\Tr(B_A^2) = 3a^2 + u_A$, $\Tr(B_B^2) = 3a^2 + u_B$, and the projection identity $B^2 = (2p - 1)B + p(1 - p)I_9$.
+
+\medskip
+\noindent\textbf{Step 1: Exact Haar 2-design and 3-design identities.}
+By Schur--Weyl duality, for a Haar-random unit vector $|a\rangle \in \mathbb{C}^3$ and any $k \ge 1$, the operator $\mathbb{E}_a[(|a\rangle\langle a|)^{\otimes k}]$ commutes with $U^{\otimes k}$ for all $U \in U(3)$ and is supported on the irreducible subspace $\mathrm{Sym}^k(\mathbb{C}^3)$ of dimension $\binom{k+2}{k}$, hence equals
+\[
+\mathbb{E}_a\bigl[(|a\rangle\langle a|)^{\otimes k}\bigr] = \frac{1}{\binom{k+2}{k}} P_{\mathrm{Sym}^k(\mathbb{C}^3)} = \frac{1}{3 \cdot 4 \cdots (k+2)} \sum_{\pi \in S_k} U_\pi,
+\]
+where $(U_\pi)_{i_0\dots i_{k-1},\, j_0\dots j_{k-1}} = \prod_{r=0}^{k-1} \delta_{i_r, j_{\pi(r)}}$. Writing $B_{ij,\, i'j'} := \langle ij | B | i'j' \rangle$, so $B(a)_{j,j'} = \sum_{i,i'} \overline{a_i} B_{ij,\, i'j'} a_{i'}$:
+\begin{itemize}[leftmargin=2em]
+\item \emph{2-design ($k = 2$, factor $\frac{1}{12}$):} Summing over $S_2 = \{\mathrm{id}, (01)\}$ gives $\mathbb{E}_a[(\Tr B(a))^2] = \frac{1}{12}[(\Tr B)^2 + \Tr(B_A^2)]$ and $\mathbb{E}_a[\Tr(B(a)^2)] = \frac{1}{12}[\Tr(B_B^2) + \Tr(B^2)]$. With $e_2(X) := \tfrac{1}{2}((\Tr X)^2 - \Tr(X^2))$ and $e_0(p) := \tfrac{18p^2 - 16p + 3}{6}$,
+\[
+\mathbb{E}_a\bigl[e_2(B(a))\bigr] = e_0(p) + d \ge 0,
+\qquad
+\mathbb{E}_b\bigl[e_2(B(b))\bigr] = e_0(p) - d \ge 0,
+\qquad
+d := \frac{u_A - u_B}{24}.
+\]
+Thus $d \in [-e_0(p), e_0(p)]$ (and note $e_0(\tfrac{317}{500}) > 0$).
+\item \emph{3-design ($k = 3$, factor $\frac{1}{60}$):} For $\mathbb{E}_a[(\Tr B(a))^3]$, summing $j_0, j_1, j_2$ first gives
+\[
+\sum_{\pi \in S_3} \prod_{c \in \mathrm{cycles}(\pi)} \Tr(B_A^{|c|}) = (\Tr B)^3 + 3(\Tr B)\Tr(B_A^2) + 2\Tr(B_A^3).
+\]
+For $\mathbb{E}_a[\Tr(B(a)^3)]$, we contract all six permutations $\pi \in S_3$ in
+\[
+\sum_{i,j} B_{i_0 j_0, i_{\pi(0)} j_1} B_{i_1 j_1, i_{\pi(1)} j_2} B_{i_2 j_2, i_{\pi(2)} j_0}:
+\]
+  \begin{enumerate}[label=(\roman*),leftmargin=2em]
+  \item $\pi = \mathrm{id}$: yields $\Tr(B_B^3)$;
+  \item $\pi \in \{(01), (12), (02)\}$: each transposition yields $\Tr(B^2(I_3 \otimes B_B)) = (2p - 1)\Tr(B_B^2) + 3p(1 - p)\Tr B$ by $B^2 = (2p - 1)B + p(1 - p)I_9$;
+  \item $\pi = (012)$: yields $\Tr(B^3)$;
+  \item $\pi = (021)$: using $(B^\Gamma)_{ab,\, cd} = B_{ad,\, cb}$, the three factors become $(B^\Gamma)_{i_0 j_1, i_2 j_0}(B^\Gamma)_{i_2 j_0, i_1 j_2}(B^\Gamma)_{i_1 j_2, i_0 j_1}$, giving $\Tr((B^\Gamma)^3)$.
+  \end{enumerate}
+  Hence
+  \begin{multline*}
+  \mathbb{E}_a\bigl[(\Tr B(a))^3 - \Tr(B(a)^3)\bigr]
+  = \frac{1}{60}\Bigl[(\Tr B)^3 + 3(\Tr B)\Tr(B_A^2) + 2\Tr(B_A^3) - \Tr(B_B^3) \\
+  - 3\bigl((2p-1)\Tr(B_B^2) + 3p(1-p)\Tr B\bigr) - \Tr(B^3) - \Tr((B^\Gamma)^3)\Bigr].
+  \end{multline*}
+  For the $B$-average, $B_A \leftrightarrow B_B$ and $(T \otimes \id)(B) = (B^\Gamma)^T$ is isospectral to $B^\Gamma$, so $\Tr(((T\otimes\id)B)^3) = \Tr((B^\Gamma)^3)$. Setting $C := 3\Tr B - 3(2p - 1) = 21p - 9 > 0$ and adding the two averages cancels the $\pm$ asymmetry:
+  \begin{multline}\label{eq:3design-sum}
+  \mathrm{LHS} := \mathbb{E}_a\bigl[(\Tr B(a))^3 - \Tr(B(a)^3)\bigr] + \mathbb{E}_b\bigl[(\Tr B(b))^3 - \Tr(B(b)^3)\bigr] \\
+  = \frac{1}{60}\Bigl[2(\Tr B)^3 + \bigl(C\Tr(B_A^2) + \Tr(B_A^3)\bigr) + \bigl(C\Tr(B_B^2) + \Tr(B_B^3)\bigr) \\
+  - 18p(1-p)\Tr B - 2\Tr(B^3) - 2\Tr((B^\Gamma)^3)\Bigr].
+  \end{multline}
+  Since $\Tr(P_4^\Gamma) = \Tr P_4 = 4$ and $\Tr((P_4^\Gamma)^2) = \|P_4^\Gamma\|_F^2 = \|P_4\|_F^2 = 4$, expanding $(p I_9 - P_4^\Gamma)^3$ gives $\Tr((B^\Gamma)^3) = 9p^3 - 12p^2 + 12p - \Tr((P_4^\Gamma)^3)$.
+\end{itemize}
+(Both \texttt{code/\allowbreak certify\_zeta4\_v2.py} and \texttt{code/\allowbreak audit\_v2\_supplements.py} evaluate all $6 \times 3^6 = 4{,}374$ Gaussian-rational terms on two independent complex asymmetric rank-4 projections with $u_A \ne u_B$ and verify exact zero error.)
+
+\medskip
+\noindent\textbf{Step 2: APPT eigenvalue floor and exact KKT cubic-moment bound.}
+Because $P_4$ has spectrum $(1^{[4]}, 0^{[5]})$, Hildebrand's criterion~\eqref{eq:L1L2} applied to $I_9 + t P_4$ (Table~\ref{tab:all8}) implies $I_9 + t_{\mathrm{APPT}} P_4 \in \APPT_{3,3}$ at $t_{\mathrm{APPT}} = \tfrac{1+\sqrt{17}}{4}$, so $I_9 + t_{\mathrm{APPT}} P_4^\Gamma \succeq 0$. Consequently, the eigenvalues $\mu = (\mu_1, \dots, \mu_9)$ of $P_4^\Gamma$ satisfy $\sum \mu_i = 4$, $\sum \mu_i^2 = 4$, and
+\[
+\mu_i \ge y_{\mathrm{APPT}} := -\frac{1}{t_{\mathrm{APPT}}} = -\frac{4}{1 + \sqrt{17}} = \frac{1 - \sqrt{17}}{4} \approx -0.780776406404.
+\]
+
+Let $y_{\mathrm{lo}} \le y_{\mathrm{APPT}}$ be an outward-rounded rational lower bound at scale $S = 10^{20}$ (\texttt{code/\allowbreak certify\_zeta4\_v2.py}). On the compact feasible set
+\[
+K := \Bigl\{\mu \in \mathbb{R}^9 : \sum_{i=1}^9 \mu_i = 4,\; \sum_{i=1}^9 \mu_i^2 = 4,\; \mu_i \ge y_{\mathrm{lo}}\Bigr\},
+\]
+let $\mu^*$ minimize $\sum_{i=1}^9 \mu_i^3$, let $I := \{i : \mu_i^* = y_{\mathrm{lo}}\}$ ($c := |I|$, $m := 9 - c \ge 1$ since $9y_{\mathrm{lo}} < 4$), and set $r_1 := 4 - c y_{\mathrm{lo}}$, $r_2 := 4 - c y_{\mathrm{lo}}^2$.
+\begin{itemize}[leftmargin=2em]
+\item If $m = 1$, then $\mu^*$ is uniquely determined by $r_1, r_2$.
+\item If $m \ge 2$ and all free coordinates $\{\mu_i^*\}_{i \notin I}$ are equal, then $m r_2 = r_1^2$ and $\mu_i^* = r_1 / m$.
+\item If $m \ge 2$ and the free coordinates are not all equal, then the projections of $\nabla(\sum \mu_i) = (1, \dots, 1)$ and $\nabla(\sum \mu_i^2) = (2\mu_i^*)$ onto $I^c$ are linearly independent; together with $\{e_i\}_{i \in I}$, the linear independence constraint qualification (LICQ) holds strictly. By KKT, multipliers $(\alpha, \beta)$ exist such that every free coordinate satisfies $3(\mu_i^*)^2 + \alpha \mu_i^* + \beta = 0$, hence takes at most two values $u, v$ with multiplicities $a_m, b_m \ge 1$ ($a_m + b_m = m$, WLOG $b_m \ge a_m$). Put $\bar{r} := r_1/m$ and $d_m := \sqrt{(mr_2 - r_1^2)/(a_m b_m)}$. Then
+\[
+\sum_{i \notin I} (\mu_i^*)^3 = \frac{3r_1 r_2}{m} - \frac{2r_1^3}{m^2} \mp \frac{(b_m - a_m)a_m b_m}{m^2}\, d_m^3
+\]
+according as $u \le v$ (minus sign, feasible only if $\bar{r} - \tfrac{b_m}{m} d_m \ge y_{\mathrm{lo}}$) or $u \ge v$ (plus sign, feasible only if $\bar{r} - \tfrac{a_m}{m} d_m \ge y_{\mathrm{lo}}$).
+\end{itemize}
+Exhausting all triples $(c, a_m, b_m)$ with exact outward \texttt{Fraction}/\texttt{math.isqrt} bounds ($S = 10^{20}$) proves
+\[
+\Tr((P_4^\Gamma)^3) \ge t_3^{\mathrm{lb}} > 1.875288708243 \qquad \text{(attained at } (c, a_m, b_m) = (1, 1, 7)\text{)}.
+\]
+
+\medskip
+\noindent\textbf{Step 3: Elementary AM--GM cubic-skew lemma.}
+Write $\lambda_i(B_A) = a + \delta_i \ge 0$ with $\sum_{i=1}^3 \delta_i = 0$ and $\sum_{i=1}^3 \delta_i^2 = u_A$. Expanding yields
+\[
+C\Tr(B_A^2) + \Tr(B_A^3) = 3a^2(C + a) + (C + 3a) u_A + \sum_{i=1}^3 \delta_i^3.
+\]
+First, since $\lambda_i(B_A) = a + \delta_i \ge 0$, we have $\sum \delta_i^3 = \sum \delta_i^2(\lambda_i(B_A) - a) \ge -a u_A$. Second, from $\sum \delta_i = 0$ we have the identity $\sum \delta_i^3 = 3\delta_1\delta_2\delta_3$. If at least two $\delta_i$ are nonpositive, then $3\delta_1\delta_2\delta_3 \ge 0$. Otherwise, WLOG $\delta_1, \delta_2 \ge 0$ and $\delta_3 = -(\delta_1 + \delta_2) \le 0$; since $u_A = 2\delta_1^2 + 2\delta_2^2 + 2\delta_1\delta_2 \ge \tfrac{3}{2}(\delta_1 + \delta_2)^2$ (difference $\tfrac{1}{2}(\delta_1 - \delta_2)^2 \ge 0$), AM--GM yields
+\[
+-\sum_{i=1}^3 \delta_i^3 = 3\delta_1\delta_2(\delta_1 + \delta_2) \le \frac{3}{4}(\delta_1 + \delta_2)^3 \le \frac{3}{4}\Bigl(\frac{2}{3} u_A\Bigr)^{3/2} = \frac{1}{\sqrt{6}}\, u_A^{3/2}.
+\]
+Hence $\sum \delta_i^3 \ge \max(-a u_A, -u_A^{3/2}/\sqrt{6})$, and identically for $B_B$.
+
+\medskip
+\noindent\textbf{Step 4: Upper bound on $\mathrm{LHS}$.}
+For any $3 \times 3$ PSD matrix $X$, $(\Tr X)^3 - \Tr(X^3) = 3(\Tr X) e_2(X) - 3\det(X) \le 3(\Tr X) e_2(X)$. Since $\delta_i^2 = (\sum_{j\ne i} \delta_j)^2 \le 2(u_A - \delta_i^2)$ by Cauchy--Schwarz, we have $\max_i \delta_i \le \sqrt{2 u_A / 3}$, so $\Tr B(a) = \langle a | B_A | a \rangle \le a + \sqrt{2 u_A / 3}$. As $e_2(B(a)) \ge 0$ and $e_0 \pm d \ge 0$, taking expectations and adding the $B$ term yields
+\[
+\mathrm{LHS} \le \mathrm{RHS} := 6 a e_0 + \sqrt{6}\bigl((e_0 + d)\sqrt{u_A} + (e_0 - d)\sqrt{u_B}\bigr).
+\]
+
+\medskip
+\noindent\textbf{Step 5: Zero-floating-point elimination of $(u_A, u_B)$.}
+By $A \leftrightarrow B$ symmetry assume $u_A \ge u_B$, and set $s := u_B \ge 0$ and $x := d/e_0 \in [0, 1]$, so $u_A = s + 24 e_0 x$. Put
+\[
+c_0 := \frac{1}{60}\Bigl[2(\Tr B)^3 + 6a^2(C+a) - 18p(1-p)\Tr B - 2\Tr(B^3) - 2(9p^3 - 12p^2 + 12p - t_3^{\mathrm{lb}})\Bigr].
+\]
+\begin{itemize}[leftmargin=2em]
+\item \emph{Tail region $s \ge S_{\mathrm{cut}} := \tfrac{1}{2}$:} Using the first skew bound $\sum \delta_i^3 \ge -a u_i$ gives $C_{\mathrm{eff}} := C + 2a > 0$ and $\tfrac{C_{\mathrm{eff}}}{60}(u_A + u_B) \ge \tfrac{C_{\mathrm{eff}}}{30} s$. By Jensen's inequality with weights $\tfrac{e_0 \pm d}{2e_0} \ge 0$ summing to $1$,
+\[
+(e_0 + d)\sqrt{u_A} + (e_0 - d)\sqrt{u_B}
+\le 2e_0 \sqrt{s + 12d + \frac{12d^2}{e_0}}
+\le 2e_0 \sqrt{s + 24e_0} =: 2e_0 w.
+\]
+Hence $\mathrm{LHS} - \mathrm{RHS} \ge (c_0 - 6a e_0) + \tfrac{C_{\mathrm{eff}}}{30}(w^2 - 24e_0) - 2\sqrt{6}\, e_0 w$. At $p = \tfrac{317}{500}$, setting $w_{\mathrm{cut}} := \lfloor\sqrt{S_{\mathrm{cut}} + 24e_0}\rfloor_{10^{-20}}$ and replacing $\sqrt{6}$ by its upward-rounded rational bound \texttt{sqrt6\_hi}, exact \texttt{Fraction}/\allowbreak\texttt{isqrt} arithmetic confirms $w_{\mathrm{cut}} \ge w_{\mathrm{vert}} := \tfrac{30\,\texttt{sqrt6\_hi}\, e_0}{C_{\mathrm{eff}}}$ (strictly past the vertex) and gives lower bound $\mathrm{tail} \ge +0.031680 > 0$ for all $s \ge \tfrac{1}{2}$.
+\item \emph{Compact region $(x, s) \in [0, 1] \times [0, \tfrac{1}{2}]$:} The pure-Python script \texttt{code/\allowbreak certify\_zeta4\_v3.py} partitions $[0, 1] \times [0, \tfrac{1}{2}]$ adaptively (from $40$ uniform $x$-strips times $[0, \tfrac{1}{200}, \tfrac{1}{100}, \tfrac{1}{50}, \tfrac{1}{20}, \tfrac{1}{10}, \tfrac{1}{5}, \tfrac{1}{2}]$ in $s$) into \textbf{419} boxes and verifies outward-rounded $\mathrm{LHS}_{\mathrm{lb}} - \mathrm{RHS}_{\mathrm{ub}} \ge +0.00000040 > 0$ on every box.
+\end{itemize}
+This contradicts $\mathrm{LHS} \le \mathrm{RHS}$ and proves $p_{\max}(P_4) > \tfrac{317}{500}$.
+
+\medskip
+\noindent\textbf{Step 6: Single-product GB closure (strict PSD check).}
+Given a unit product vector $|ab\rangle$ with $\langle ab | P_4 | ab \rangle > p = \tfrac{317}{500}$, set $t_4 := \tfrac{260161}{250000} = 1.040644$ and $x_4 := \tfrac{8 t_4 p - 4 t_4 - 1}{7} \approx 0.016510053$. Because $0 \le x_4 \le 1$, we have $I_9 - x_4 |ab\rangle\langle ab| \succeq 0$ and therefore $M := I_9 + t_4 P_4 - x_4 |ab\rangle\langle ab| \succeq t_4 P_4 \succeq 0$ (also satisfying the sharp Schur condition $x_4 \le \tfrac{1+t_4}{1+t_4(1-p)} \approx 1.477790$). Exact \texttt{Fraction} arithmetic confirms $t_4 > t_{\mathrm{GB}}^{\mathrm{hi}}$, $\Tr M = 9 + 4t_4 - x_4 > 0$, and
+\[
+\GB(M) > (\Tr M)^2 - 8\bigl(9 + 8t_4 + 4t_4^2 - 2x_4(1 + t_4 p) + x_4^2\bigr) \approx +0.000021117 > 0.
+\]
+By~\eqref{eq:gb-def}, $M \in \SEP$, hence $I_9 + t_4 P_4 = M + x_4 |ab\rangle\langle ab| \in \SEP$.
+\end{proof}
+
+\begin{remark}[Tamper tests, v2 baseline, and PSD guard audit]
+All $3/3$ tamper negative tests in \texttt{code/certify\_zeta4\_v3.py} are rejected: bumping $t_4$ to $\tfrac{208129}{200000}$ ($\GB = -0.000004148 < 0$), bumping $p$ to $\tfrac{127}{200}$ ($\mathrm{margin} = -0.00000002 \le 0$), and weakening $t_3^{\mathrm{lb}}$ to $1$ ($\mathrm{margin} \le 0$). The earlier script \texttt{code/certify\_zeta4\_v2.py} (using only $C_{\mathrm{eff}} = C + 2a$) independently certifies $p > \tfrac{633}{1000}$ and $t_4 = \tfrac{520317}{500000} = 1.040634$. We note transparently that \texttt{certify\_zeta4\_v3.py} (lines~120, 127) and \texttt{certify\_zeta4\_v2.py} (lines~363, 372) check the loose upper bound $x \le 1 + t p$ rather than $x \le 1$ (or $x \le \tfrac{1+t}{1+t(1-p)}$); this does not affect Theorem~\ref{thm:zeta4-v3} or the v2 baseline because $x_4 \approx 0.016510053 \le 1$ and $x_4^{\mathrm{v2}} \approx 0.015319 \le 1$, both independently asserted in \texttt{code/\allowbreak audit\_v2\_supplements.py}.
+\end{remark}
+
+\subsection{Negative result: residual 4D subspaces of \texorpdfstring{$\zeta_5, \zeta_6, \zeta_7$}{zeta\_5, zeta\_6, zeta\_7}}\label{sec:res4d}
+
+At the thresholds $t_k^{\mathrm{Bez}}$ of Corollary~\ref{cor:z567} (with $x_m = \tfrac{(8-k)t_k^{\mathrm{Bez}} - 1}{8 - m}$ subtracted along $m = k - 4$ B\'ezout product vectors, leaving $R = I_9 + (t_k^{\mathrm{Bez}} - x_m)\Pi_m + t_k^{\mathrm{Bez}} P_4$), lifting $t_k^{\mathrm{Bez}}$ by subtracting an additional single product projector $y |ab\rangle\langle ab|$ inside the residual 4-dimensional subspace $P_4 \subset \{|p_1\rangle, \dots, |p_m\rangle\}^\perp$ requires $\left.\tfrac{d}{dy}\GB(R - y|ab\rangle\langle ab|)\right|_{y=0} = -2\Tr R + 16(1 + t_k^{\mathrm{Bez}} p_4) > 0$, i.e., $p_4 > (\tfrac{\Tr R}{8} - 1)/t_k^{\mathrm{Bez}}$. Exact rational evaluation (\texttt{code/\allowbreak audit\_v2\_supplements.py}) gives:
+\begin{itemize}[leftmargin=2em]
+\item $\zeta_5$ ($m = 1$, $t_5^{\mathrm{Bez}} \approx 1.215250$, $x_1 \approx 0.377964$): $p_{\mathrm{need}} \approx 0.688982$;
+\item $\zeta_6$ ($m = 2$, $t_6^{\mathrm{Bez}} \approx 1.560660$, $x_2 \approx 0.353553$): $p_{\mathrm{need}} \approx 0.773459$;
+\item $\zeta_7$ ($m = 3$, $t_7^{\mathrm{Bez}} \approx 2.581139$, $x_3 \approx 0.316228$): $p_{\mathrm{need}} \approx 0.877485$.
+\end{itemize}
+Thus our universal bound $p_{\max}(P_4) > \tfrac{317}{500} = 0.634$ does \emph{not} suffice to lift $\zeta_5, \zeta_6, \zeta_7$ beyond Corollary~\ref{cor:z567}. (Exploratory numerical sampling in \texttt{code/\allowbreak verify\_z4\_3design\_9x9.c} suggests higher subspace-constrained minima on $\zeta_5, \zeta_6$, which remain strictly \emph{unproved} observations.)
+
+\section{Open Gaps, Auxiliary Verification, Concordance, and Disclosures}\label{sec:limits}
+
+\subsection{Limitations, non-claims, and open gaps}
+\begin{itemize}[leftmargin=2em]
+\item The full Hildebrand (2007) conjecture ($\APPT_{3,3} = \ASEP_{3,3}$) remains \emph{open}.
+\item Although all \textbf{5/5} open two-level extreme-point rays now strictly break the Gurvits--Barnum ball, the following five intervals remain strictly \emph{open}:
+  $\zeta_2: (\tfrac{629}{500}, \sqrt{2}]$;
+  $\zeta_4: (\tfrac{260161}{250000}, \tfrac{1+\sqrt{17}}{4}]$;
+  $\zeta_5: (\tfrac{1+\sqrt{7}}{3}, t_5^{\mathrm{APPT}}]$;
+  $\zeta_6: (\tfrac{2+3\sqrt{2}}{4}, 2]$;
+  $\zeta_7: (1 + \tfrac{\sqrt{10}}{2}, 2 + 2\sqrt{2}]$.
+\item We make no proof claim that $\min_{P_4} p_{\max}(P_4) = \tfrac{5}{6}$, nor do we extend Proposition~\ref{prop:asym-sqrt2} beyond the single projection $P_2^{\mathrm{asym}}$.
+\item The heuristic search program \texttt{code/\allowbreak build\_z2\_dyn.c} uses IEEE-754 floating point solely to propose 8-byte leaf certificates; correctness relies solely on the zero-floating-point \texttt{\_\_int128} verifier \texttt{code/\allowbreak certify\_zeta2\_dyn\_int128.c}.
+\end{itemize}
+
+\subsection{Auxiliary \texorpdfstring{$9\times 9$}{9x9} floating-point cross-checks (non-proof)}
+Three independent IEEE-754 double-precision C programs provide sanity checks (never used as proof evidence):
+\begin{itemize}[leftmargin=2em]
+\item \emph{Theorem~\ref{thm:zeta4-v3} (\texttt{code/\allowbreak verify\_z4\_3design\_9x9.c}, 500 adversarial rank-4 projections incl.\ $P_{\Lambda^2}+|\Omega_0\rangle\langle\Omega_0|$, Tiles UPB complement, four Omegas, and $\mathbb{C}^3\otimes\mathbb{C}^2$):} $\min \lambda_{\min}(P_4^\Gamma) = -0.666667$, $\min \Tr((P_4^\Gamma)^3) = +2.611111$, max 12-MUB 2-design error $3.140 \times 10^{-16}$, 3-design 200k-MC error $0.00023$, $\min p_{\max}(P_4) = 0.833333$, $\min \lambda_{\min}(M) = +0.997212$, $\min \GB(M) = +0.054817$, and $\min(\text{3-design gap}) = +0.034607$. (Residual-subspace sampling gave unproved observations $\zeta_5: \min p_{\max} \approx 0.885341$, $\zeta_6: \min p_{\max} \approx 0.861942$.)
+\item \emph{Theorem~\ref{thm:zeta2-1258} \& Proposition~\ref{prop:asym-sqrt2} (\texttt{code/\allowbreak verify\_z2\_thm2b\_9x9.c}, 20{,}000 exact-orthogonal pairs at $t = 1.26$, $20{,}000/20{,}000$ preset-covered, 200 full eigendecompositions):} Proposition~\ref{prop:asym-sqrt2} error $2.220 \times 10^{-16}$ (64-phase $3.886 \times 10^{-16}$, 16-phase $5.551 \times 10^{-17}$); Theorem~\ref{thm:zeta2-1258} max decomposition error $6.661 \times 10^{-16}$, max 64-phase $K(\phi_2; w)$ error $4.441 \times 10^{-16}$, $\max(\mathrm{ov}_{\mathrm{lb}} - \mathrm{ov}_{\mathrm{act}}) = -2.012 \times 10^{-7}$, $\max(M_{1,\mathrm{lb}} - \langle\phi_1|S_2|\phi_1\rangle) = -1.181 \times 10^{-3}$, $\max(\mathrm{orth}_{\mathrm{bon}} - \langle\phi_1|S_2|\phi_1\rangle) = -1.181 \times 10^{-3}$, $\min(1 - \lambda_{\max}(y_1 P_4 + S_2)) = +0.402604$, $\min \lambda_{\min}(M) = +0.410744$, $\min(\GB_{\mathrm{act}} - \GB_{\mathrm{frm}}) = +0.018711$.
+\item \emph{Baseline Theorems~\ref{thm:zeta2-125} \& Corollary~\ref{cor:z567} (\texttt{code/\allowbreak verify\_all\_theorems\_9x9.c}):} 20{,}010 pairs at $t = 1.25$ ($\min\GB_{\mathrm{act}} = +0.075827$, $\min\GB_{\mathrm{frm}} = +0.029582$, $\min\lambda_{\min}(M) = +0.432651$, decomposition error $4.441\times 10^{-16}$), plus 60 subspaces per family for $\zeta_5, \zeta_6, \zeta_7$ ($59/60, 58/60, 60/60$ converged, $\min\lambda_{\min}(M) = 1.000000$, $\min\GB > 0$).
+\end{itemize}
+
+\subsection{Code concordance and one-command reproducibility}
+Table~\ref{tab:concordance} maps every formal result (including upstream labels) to its standalone verification artifact in \texttt{code/}. Running \texttt{./reproduce.sh} verifies all 13 pinned read-only SHA-256 checksums in \texttt{code/\allowbreak CORE\_\allowbreak SHA256SUMS.txt} plus \texttt{code/\allowbreak AUDIT\_\allowbreak SHA256SUMS.txt} (pinning \texttt{audit\_\allowbreak v2\_\allowbreak supplements.py}), runs all zero-floating-point Python proofs, compiles \texttt{certify\_\allowbreak zeta2\_\allowbreak dyn\_\allowbreak int128.c} with \texttt{-O3 -Wall -Wextra -Werror} and audits its text section via \texttt{objdump} (\texttt{TRUE\_\allowbreak FP\_\allowbreak INSNS=0}, \texttt{MATH\_\allowbreak FP\_\allowbreak REGS=0}, \texttt{BULK\_\allowbreak Q\_\allowbreak MOVES=128}), verifies all 4{,}206{,}381 certified and 454{,}189 empty leaves with 4/4 tamper rejections plus the independent Python cross-check, runs all three auxiliary $9\times 9$ C sanity checks with strict numeric bounds, asserts every gate condition, and prints \texttt{REPRODUCE\_\allowbreak ALL\_\allowbreak OK}. Optional flags \texttt{--with-v1-z2} and \texttt{--rebuild-tree} additionally replay Theorem~\ref{thm:zeta2-125} (including \texttt{audit\_\allowbreak supplements.py} \texttt{--exact-margin}, $\sim$65\,s) and rebuild \texttt{z2\_\allowbreak 1258\_\allowbreak sound.bin} via \texttt{build\_\allowbreak z2\_\allowbreak dyn.c} ($\sim$15\,min on a single core).
+
+\begin{table}[htbp]
+\centering
+\caption{Concordance between paper statements, upstream labels, and standalone scripts in \texttt{code/}.}
+\label{tab:concordance}
+\scriptsize
+\setlength{\tabcolsep}{3.0pt}
+\begin{tabular}{@{} >{\raggedright\arraybackslash}p{0.27\linewidth} >{\raggedright\arraybackslash}p{0.35\linewidth} >{\raggedright\arraybackslash}p{0.33\linewidth} @{}}
+\toprule
+Result (upstream label) & Verification artifact & Nature of check \\
+\midrule
+Table~\ref{tab:all8}, $\det L_1, \det L_2$, $t_{\mathrm{GB}}$ & \texttt{code/verify\_z4\_and\_all8.py} & Exact \texttt{Fraction} / \texttt{isqrt} \\
+Sylvester PSD, root uniqueness, Tran & \texttt{code/audit\_supplements.py} & Exact \texttt{Fraction} / Descartes' rule \\
+Thm.~\ref{thm:thm1} (Thm.\ 1: $t_1^*$) & \texttt{code/verify\_z4\_and\_all8.py} & Exact \texttt{Fraction} identity \\
+Thm.~\ref{thm:zeta2-125} (Thm.\ 2A: $\zeta_2 = \frac{5}{4}$) & \texttt{code/certify\_zeta2\_125.py} & Zero-float int (20{,}651 boxes) \\
+Thm.~\ref{thm:zeta2-1258} (Thm.\ 2B: $\zeta_2 = \frac{629}{500}$) & \texttt{certify\_zeta2\_dyn\_int128.c} + \texttt{z2\_1258\_sound.bin} & Pure \texttt{\_\_int128} (4{,}206{,}381\,L + 454{,}189\,E) \\
+Thm.~\ref{thm:zeta2-1258} cross-check & \texttt{code/verify\_z2\_dyn\_py\_cross.py} & Pure Python parse + 18{,}791 leaves \\
+Prop.~\ref{prop:asym-sqrt2} (Prop.\ 5: $P_2^{\mathrm{asym}}, \sqrt{2}$) & \texttt{code/audit\_v2\_supplements.py} & Exact $\mathbb{Q}(\sqrt{2})$ (0/81 diffs) + 64/16-phase \\
+Thm.~\ref{thm:bezout-gb}, Cor.~\ref{cor:z567} (Thm.\ 3, Cor.\ 3.1) & \texttt{code/certify\_bezout\_z567.py} & Exact \texttt{Fraction} + 3 tamper tests \\
+Prop.~\ref{prop:zeta4} (Prop.\ 4: $\zeta_4$ threshold) & \texttt{verify\_z4\_and\_all8.py} + \texttt{audit\_supplements.py} & Exact \texttt{Fraction} / Gaussian rational \\
+Thm.~\ref{thm:zeta4-v3} (Thm.\ 4 v3: $\zeta_4 = \frac{260161}{250000}$) & \texttt{certify\_zeta4\_v3.py} (+ \texttt{v2}) & 3-design + KKT + 419 boxes + 3 tampers \\
+PSD, \texttt{\_\_int128} widths, res.\ 4D & \texttt{code/audit\_v2\_supplements.py} & Exact \texttt{Fraction} + full tree byte scan \\
+Auxiliary $9\times 9$ checks (non-proof) & \texttt{verify\_z4\_3design\_9x9.c}, \texttt{verify\_z2\_thm2b\_9x9.c}, \texttt{verify\_all\_theorems\_9x9.c} & IEEE-754 double random tests \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{AI-assistance disclosure}
+Computational exploration, exact Python and \texttt{\_\_int128} C verification scripts, proof-tree search heuristics, auxiliary C sanity-check code, manuscript drafting, and an internal cold-start adversarial review audit were performed with AI assistance (Google Antigravity). In accordance with standard journal policies, no AI system is listed as an author; the human author bears full responsibility for verifying every mathematical claim, certificate, reference, and disclosure before submission. External human peer review has not yet been performed.
+
+\begin{thebibliography}{99}
+\raggedright
+
+\bibitem{Hildebrand2007}
+R.~Hildebrand,
+\emph{Positive partial transpose from spectra},
+Phys.\ Rev.\ A \textbf{76}, 052325 (2007),
+doi:\href{https://doi.org/10.1103/PhysRevA.76.052325}{10.1103/PhysRevA.76.052325},
+\href{https://arxiv.org/abs/quant-ph/0502170}{arXiv:quant-ph/0502170}.
+
+\bibitem{GurvitsBarnum2002}
+L.~Gurvits and H.~Barnum,
+\emph{Largest separable balls around the maximally mixed bipartite quantum state},
+Phys.\ Rev.\ A \textbf{66}, 062311 (2002),
+doi:\href{https://doi.org/10.1103/PhysRevA.66.062311}{10.1103/PhysRevA.66.062311},
+\href{https://arxiv.org/abs/quant-ph/0204159}{arXiv:quant-ph/0204159}.
+
+\bibitem{VidalTarrach1999}
+G.~Vidal and R.~Tarrach,
+\emph{Robustness of entanglement},
+Phys.\ Rev.\ A \textbf{59}, 141--155 (1999),
+doi:\href{https://doi.org/10.1103/PhysRevA.59.141}{10.1103/PhysRevA.59.141},
+\href{https://arxiv.org/abs/quant-ph/9806094}{arXiv:quant-ph/9806094}.
+
+\bibitem{Johnston2013}
+N.~Johnston,
+\emph{Separability from spectrum for qubit-qudit states},
+Phys.\ Rev.\ A \textbf{88}, 062330 (2013),
+doi:\href{https://doi.org/10.1103/PhysRevA.88.062330}{10.1103/PhysRevA.88.062330},
+\href{https://arxiv.org/abs/1309.2006}{arXiv:1309.2006}.
+
+\bibitem{AJR2015}
+S.~Arunachalam, N.~Johnston, and V.~Russo,
+\emph{Is absolute separability determined by the partial transpose?},
+Quantum Inf.\ Comput.\ \textbf{15}, 694--720 (2015),
+\href{https://arxiv.org/abs/1405.5853}{arXiv:1405.5853}.
+
+\bibitem{Bennett1999}
+C.~H.~Bennett, D.~P.~DiVincenzo, T.~Mor, P.~W.~Shor, J.~A.~Smolin, and B.~M.~Terhal,
+\emph{Unextendible product bases and bound entanglement},
+Phys.\ Rev.\ Lett.\ \textbf{82}, 5385--5388 (1999),
+\href{https://arxiv.org/abs/quant-ph/9808030}{arXiv:quant-ph/9808030}.
+
+\bibitem{Hartshorne1977}
+R.~Hartshorne,
+\emph{Algebraic Geometry},
+Graduate Texts in Mathematics, Vol.~52, Springer, New York (1977).
+
+\bibitem{SongChen2025}
+Z.~Song and L.~Chen,
+\emph{Extreme points of sets of absolutely separable and positive partial transpose states},
+Phys.\ Rev.\ A \textbf{112}, 022409 (2025),
+doi:\href{https://doi.org/10.1103/7pnp-qgrq}{10.1103/7pnp-qgrq},
+\href{https://arxiv.org/abs/2409.14347}{arXiv:2409.14347}.
+
+\bibitem{WangChenSong2026}
+N.~Wang, L.~Chen, and Z.~Song,
+\emph{Extreme points of absolutely PPT states with exactly three distinct eigenvalues} (2026),
+\href{https://arxiv.org/abs/2603.20717}{arXiv:2603.20717}.
+
+\bibitem{Tran2026}
+A.~T.~Tran,
+\emph{Purity maxima, absolute separability, and spectral volumes of absolutely PPT states} (2026),
+\href{https://arxiv.org/abs/2611.01492}{arXiv:2611.01492}.
+
+\bibitem{Yu2026}
+Y.~Yu,
+\emph{Absolute PPT and absolute separability for two qutrits} (2026),
+Zenodo record 24571395,
+doi:\href{https://doi.org/10.5281/zenodo.24571395}{10.5281/zenodo.24571395}.
+
+\bibitem{JohnstonLovitz2026}
+N.~Johnston and B.~Lovitz,
+\emph{Entangled states that remain undistillable under every global unitary} (2026),
+\href{https://arxiv.org/abs/2612.34897}{arXiv:2612.34897v1}.
+
+\end{thebibliography}
+
+\end{document}
